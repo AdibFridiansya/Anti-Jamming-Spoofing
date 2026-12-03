@@ -1,0 +1,3 @@
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\test_jamming.dir/objects.a
+C:\MinGW\bin\ar.exe qc CMakeFiles\test_jamming.dir/objects.a @CMakeFiles\test_jamming.dir\objects1.rsp
+C:\MinGW\bin\c++.exe  -O2 -Wall -Wextra -mstackrealign -Wl,--whole-archive CMakeFiles\test_jamming.dir/objects.a -Wl,--no-whole-archive -o test_jamming.exe -Wl,--out-implib,libtest_jamming.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\test_jamming.dir\linkLibs.rsp

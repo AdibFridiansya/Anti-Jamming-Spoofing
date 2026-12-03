@@ -1,3 +1,4 @@
 E:/Tugas Akhir/New Firmware/build/CMakeFiles/ins_sim.dir
+E:/Tugas Akhir/New Firmware/build/CMakeFiles/run.dir
 E:/Tugas Akhir/New Firmware/build/CMakeFiles/edit_cache.dir
 E:/Tugas Akhir/New Firmware/build/CMakeFiles/rebuild_cache.dir

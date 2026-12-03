@@ -1,0 +1,14 @@
+# Excluded per user request
+eigen/
+Eigen.rar
+sim/data/output_csv_dataset/
+
+# Runtime & WebView caches (exceeds GitHub 100 MB limit)
+studio/cache/
+
+# Python bytecode & temp artifacts
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db

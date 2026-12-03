@@ -6,5 +6,5 @@ CXX_DEFINES = -DEIGEN_DISABLE_UNALIGNED_ARRAY_ASSERT -DEIGEN_DONT_VECTORIZE -DEI
 
 CXX_INCLUDES = @CMakeFiles\ins_sim.dir\includes_CXX.rsp
 
-CXX_FLAGS =  -O2 -mstackrealign -std=gnu++14
+CXX_FLAGS =  -O2 -Wall -Wextra -mstackrealign -std=gnu++14
 
