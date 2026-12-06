@@ -71,102 +71,119 @@ include CMakeFiles/run.dir/flags.make
 CMakeFiles/run.dir/codegen:
 .PHONY : CMakeFiles/run.dir/codegen
 
-CMakeFiles/run.dir/Attack/Jam/run.cpp.obj: CMakeFiles/run.dir/flags.make
-CMakeFiles/run.dir/Attack/Jam/run.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
-CMakeFiles/run.dir/Attack/Jam/run.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/Attack/Jam/run.cpp
-CMakeFiles/run.dir/Attack/Jam/run.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/run.dir/Attack/Jam/run.cpp.obj"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/Attack/Jam/run.cpp.obj -MF CMakeFiles\run.dir\Attack\Jam\run.cpp.obj.d -o CMakeFiles\run.dir\Attack\Jam\run.cpp.obj -c "E:\Tugas Akhir\New Firmware\Attack\Jam\run.cpp"
+CMakeFiles/run.dir/model/Jam/run.cpp.obj: CMakeFiles/run.dir/flags.make
+CMakeFiles/run.dir/model/Jam/run.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
+CMakeFiles/run.dir/model/Jam/run.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/Jam/run.cpp
+CMakeFiles/run.dir/model/Jam/run.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/run.dir/model/Jam/run.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/Jam/run.cpp.obj -MF CMakeFiles\run.dir\model\Jam\run.cpp.obj.d -o CMakeFiles\run.dir\model\Jam\run.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\Jam\run.cpp"
 
-CMakeFiles/run.dir/Attack/Jam/run.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/Attack/Jam/run.cpp.i"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\Attack\Jam\run.cpp" > CMakeFiles\run.dir\Attack\Jam\run.cpp.i
+CMakeFiles/run.dir/model/Jam/run.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/Jam/run.cpp.i"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\Jam\run.cpp" > CMakeFiles\run.dir\model\Jam\run.cpp.i
 
-CMakeFiles/run.dir/Attack/Jam/run.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/Attack/Jam/run.cpp.s"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\Attack\Jam\run.cpp" -o CMakeFiles\run.dir\Attack\Jam\run.cpp.s
+CMakeFiles/run.dir/model/Jam/run.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Jam/run.cpp.s"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Jam\run.cpp" -o CMakeFiles\run.dir\model\Jam\run.cpp.s
 
-CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj: CMakeFiles/run.dir/flags.make
-CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
-CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/Attack/Jam/JammingPropagation.cpp
-CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj -MF CMakeFiles\run.dir\Attack\Jam\JammingPropagation.cpp.obj.d -o CMakeFiles\run.dir\Attack\Jam\JammingPropagation.cpp.obj -c "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingPropagation.cpp"
+CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj: CMakeFiles/run.dir/flags.make
+CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
+CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/Jam/JammingPropagation.cpp
+CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj -MF CMakeFiles\run.dir\model\Jam\JammingPropagation.cpp.obj.d -o CMakeFiles\run.dir\model\Jam\JammingPropagation.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\Jam\JammingPropagation.cpp"
 
-CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.i"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingPropagation.cpp" > CMakeFiles\run.dir\Attack\Jam\JammingPropagation.cpp.i
+CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.i"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\Jam\JammingPropagation.cpp" > CMakeFiles\run.dir\model\Jam\JammingPropagation.cpp.i
 
-CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.s"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingPropagation.cpp" -o CMakeFiles\run.dir\Attack\Jam\JammingPropagation.cpp.s
+CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.s"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Jam\JammingPropagation.cpp" -o CMakeFiles\run.dir\model\Jam\JammingPropagation.cpp.s
 
-CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj: CMakeFiles/run.dir/flags.make
-CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
-CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/Attack/Jam/JammingCorrelator.cpp
-CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj -MF CMakeFiles\run.dir\Attack\Jam\JammingCorrelator.cpp.obj.d -o CMakeFiles\run.dir\Attack\Jam\JammingCorrelator.cpp.obj -c "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingCorrelator.cpp"
+CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj: CMakeFiles/run.dir/flags.make
+CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
+CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/Jam/JammingCorrelator.cpp
+CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj -MF CMakeFiles\run.dir\model\Jam\JammingCorrelator.cpp.obj.d -o CMakeFiles\run.dir\model\Jam\JammingCorrelator.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\Jam\JammingCorrelator.cpp"
 
-CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.i"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingCorrelator.cpp" > CMakeFiles\run.dir\Attack\Jam\JammingCorrelator.cpp.i
+CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.i"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\Jam\JammingCorrelator.cpp" > CMakeFiles\run.dir\model\Jam\JammingCorrelator.cpp.i
 
-CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.s"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingCorrelator.cpp" -o CMakeFiles\run.dir\Attack\Jam\JammingCorrelator.cpp.s
+CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.s"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Jam\JammingCorrelator.cpp" -o CMakeFiles\run.dir\model\Jam\JammingCorrelator.cpp.s
 
-CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj: CMakeFiles/run.dir/flags.make
-CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
-CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/Attack/Jam/JammingTrackingLoop.cpp
-CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj -MF CMakeFiles\run.dir\Attack\Jam\JammingTrackingLoop.cpp.obj.d -o CMakeFiles\run.dir\Attack\Jam\JammingTrackingLoop.cpp.obj -c "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingTrackingLoop.cpp"
+CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj: CMakeFiles/run.dir/flags.make
+CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
+CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/Jam/JammingTrackingLoop.cpp
+CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj -MF CMakeFiles\run.dir\model\Jam\JammingTrackingLoop.cpp.obj.d -o CMakeFiles\run.dir\model\Jam\JammingTrackingLoop.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\Jam\JammingTrackingLoop.cpp"
 
-CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.i"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingTrackingLoop.cpp" > CMakeFiles\run.dir\Attack\Jam\JammingTrackingLoop.cpp.i
+CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.i"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\Jam\JammingTrackingLoop.cpp" > CMakeFiles\run.dir\model\Jam\JammingTrackingLoop.cpp.i
 
-CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.s"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingTrackingLoop.cpp" -o CMakeFiles\run.dir\Attack\Jam\JammingTrackingLoop.cpp.s
+CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.s"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Jam\JammingTrackingLoop.cpp" -o CMakeFiles\run.dir\model\Jam\JammingTrackingLoop.cpp.s
 
-CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj: CMakeFiles/run.dir/flags.make
-CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
-CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/Attack/Jam/JammingEngine.cpp
-CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj -MF CMakeFiles\run.dir\Attack\Jam\JammingEngine.cpp.obj.d -o CMakeFiles\run.dir\Attack\Jam\JammingEngine.cpp.obj -c "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingEngine.cpp"
+CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj: CMakeFiles/run.dir/flags.make
+CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
+CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/Jam/JammingEngine.cpp
+CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj -MF CMakeFiles\run.dir\model\Jam\JammingEngine.cpp.obj.d -o CMakeFiles\run.dir\model\Jam\JammingEngine.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\Jam\JammingEngine.cpp"
 
-CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.i"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingEngine.cpp" > CMakeFiles\run.dir\Attack\Jam\JammingEngine.cpp.i
+CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.i"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\Jam\JammingEngine.cpp" > CMakeFiles\run.dir\model\Jam\JammingEngine.cpp.i
 
-CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.s"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\Attack\Jam\JammingEngine.cpp" -o CMakeFiles\run.dir\Attack\Jam\JammingEngine.cpp.s
+CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.s"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Jam\JammingEngine.cpp" -o CMakeFiles\run.dir\model\Jam\JammingEngine.cpp.s
+
+CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/flags.make
+CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
+CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/Spoof/GNSSConstellation.cpp
+CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj -MF CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.obj.d -o CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\Spoof\GNSSConstellation.cpp"
+
+CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.i"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\Spoof\GNSSConstellation.cpp" > CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.i
+
+CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.s"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Spoof\GNSSConstellation.cpp" -o CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.s
 
 # Object files for target run
 run_OBJECTS = \
-"CMakeFiles/run.dir/Attack/Jam/run.cpp.obj" \
-"CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj" \
-"CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj" \
-"CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj" \
-"CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj"
+"CMakeFiles/run.dir/model/Jam/run.cpp.obj" \
+"CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj" \
+"CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj" \
+"CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj" \
+"CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj" \
+"CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj"
 
 # External object files for target run
 run_EXTERNAL_OBJECTS =
 
-run.exe: CMakeFiles/run.dir/Attack/Jam/run.cpp.obj
-run.exe: CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj
-run.exe: CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj
-run.exe: CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj
-run.exe: CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj
+run.exe: CMakeFiles/run.dir/model/Jam/run.cpp.obj
+run.exe: CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj
+run.exe: CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj
+run.exe: CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj
+run.exe: CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj
+run.exe: CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj
 run.exe: CMakeFiles/run.dir/build.make
 run.exe: CMakeFiles/run.dir/linkLibs.rsp
 run.exe: CMakeFiles/run.dir/objects1.rsp
 run.exe: CMakeFiles/run.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable run.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable run.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\run.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

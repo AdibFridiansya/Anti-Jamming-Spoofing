@@ -22,31 +22,38 @@ ReceiverFrontEndConfig JammingCorrelator::createDefaultReceiverConfig(GNSSSignal
     return cfg;
 }
 
-// Table 9.4 & Table 9.5 - GNSS Chipping Rate and Minimum Received Signal Power (Kaplan PDF 1, p. 564-565)
+// Groves Ch. 8 Tables 8.5, 8.7, 8.10, 8.12 & Kaplan Tables 9.4-9.5 - GNSS Signal Properties
 void JammingCorrelator::getSignalProperties(GNSSSignalType sigType,
                                             float& Rc_chips_s,
-                                            float& CRi_dBW) const {
+                                            float& CRi_dBW,
+                                            float& freq_MHz) const {
     switch (sigType) {
         case GNSSSignalType::GPS_L1_CA:
-            Rc_chips_s = 1.023e6f;  CRi_dBW = -158.5f;  break;
+            Rc_chips_s = 1.023e6f;  CRi_dBW = -158.5f;  freq_MHz = 1575.42f;  break; // Groves Table 8.5
         case GNSSSignalType::GPS_L1_PY:
-            Rc_chips_s = 10.23e6f;  CRi_dBW = -161.5f;  break;
+            Rc_chips_s = 10.23e6f;  CRi_dBW = -161.5f;  freq_MHz = 1575.42f;  break; // Groves Table 8.5
         case GNSSSignalType::GPS_L2_CL:
-            Rc_chips_s = 1.023e6f;  CRi_dBW = -163.0f;  break;
+            Rc_chips_s = 1.023e6f;  CRi_dBW = -163.0f;  freq_MHz = 1227.60f;  break; // Kaplan Table 9.4
         case GNSSSignalType::GPS_L5_Q5:
-            Rc_chips_s = 10.23e6f;  CRi_dBW = -157.9f;  break;
+            Rc_chips_s = 10.23e6f;  CRi_dBW = -157.9f;  freq_MHz = 1176.45f;  break; // Kaplan Table 9.4
         case GNSSSignalType::GPS_L1_M_TDDM:
-            Rc_chips_s = 5.115e6f;  CRi_dBW = -161.0f;  break;
+            Rc_chips_s = 5.115e6f;  CRi_dBW = -161.0f;  freq_MHz = 1575.42f;  break; // Kaplan Table 9.4
         case GNSSSignalType::GPS_L1C_PILOT:
-            Rc_chips_s = 1.023e6f;  CRi_dBW = -158.25f; break;
+            Rc_chips_s = 1.023e6f;  CRi_dBW = -158.25f; freq_MHz = 1575.42f;  break; // Kaplan Table 9.5
         case GNSSSignalType::GALILEO_E1_OS:
-            Rc_chips_s = 1.023e6f;  CRi_dBW = -160.0f;  break;
+            Rc_chips_s = 1.023e6f;  CRi_dBW = -160.0f;  freq_MHz = 1575.42f;  break; // Groves Table 8.10
+        case GNSSSignalType::BEIDOU_B1I:
+            // Groves Table 8.12 (p. 326): BPSK 2 (2 x 1.023 = 2.046 Mchip/s); Kaplan Table 9.5: -166.0 dBW
+            Rc_chips_s = 2.046e6f;  CRi_dBW = -166.0f;  freq_MHz = 1561.098f; break;
+        case GNSSSignalType::GLONASS_L1OF:
+            // Groves Table 8.7 (p. 323) & Kaplan Table 9.5 (p. 565): BPSK 0.5 (0.511 Mchip/s), -161.0 dBW
+            Rc_chips_s = 0.511e6f;  CRi_dBW = -161.0f;  freq_MHz = 1602.0f;   break;
         default:
-            Rc_chips_s = 1.023e6f;  CRi_dBW = -158.5f;  break;
+            Rc_chips_s = 1.023e6f;  CRi_dBW = -158.5f;  freq_MHz = 1575.42f;  break;
     }
 }
 
-// Eq. (9.10), (9.12), (9.15), (9.17) & Table 9.3 - Jamming Resistance Quality Factor Q (Kaplan PDF 1, p. 557-560)
+// Eq. (9.10), (9.12), (9.15), (9.17) & Table 9.3 - Jamming Resistance Quality Factor Q (Kaplan p. 557-560)
 float JammingCorrelator::computeQualityFactorQ(GNSSSignalType sigType,
                                                const JammerSignalConfig& jamSig,
                                                float Rc_chips_s) const {
@@ -55,6 +62,7 @@ float JammingCorrelator::computeQualityFactorQ(GNSSSignalType sigType,
         return safe_beta / Rc_chips_s;
     }
 
+    // Nilai default BPSK (GPS C/A, P(Y), L2C, L5, BeiDou B1I, GLONASS L1OF) - Kaplan Table 9.3
     float Q_narrow  = 1.0f;
     float Q_matched = 1.5f;
     float Q_blwn    = 2.2f;
@@ -77,7 +85,7 @@ float JammingCorrelator::computeQualityFactorQ(GNSSSignalType sigType,
     }
 }
 
-// Eq. (9.20) & Eq. (9.35) - Unjammed Front-End C/N0 and Thermal Noise Power (Kaplan PDF 1, p. 561-562 & 578)
+// Eq. (9.20) & Eq. (9.35) - Unjammed Front-End C/N0 and Thermal Noise Power (Kaplan p. 561-562 & 578)
 void JammingCorrelator::computeUnjammedFrontEnd(const ReceiverFrontEndConfig& rxCfg,
                                                 float CRi_dBW,
                                                 CorrelatorResult& out) const {
@@ -100,7 +108,7 @@ void JammingCorrelator::computeUnjammedFrontEnd(const ReceiverFrontEndConfig& rx
     out.unjammed_CN0_dBHz = static_cast<float>(CN0_dBHz);
 }
 
-// Section 9.2.2.2 & Section 9.2.3 - FRPA Gain Pattern, Body Masking, and Polarization Loss (Kaplan PDF 1, p. 562-563 & 585)
+// Section 9.2.2.2 & Section 9.2.3 - FRPA Gain Pattern, Body Masking, and Polarization Loss (Kaplan p. 562-563 & 585)
 float JammingCorrelator::computeReceiverAntennaGain(float elevAngle_body_rad,
                                                     JammerPolarization jamPol) const {
     const float elev_deg = elevAngle_body_rad * RAD_TO_DEG;
@@ -129,9 +137,10 @@ CorrelatorResult JammingCorrelator::evaluateCorrelator(const ReceiverFrontEndCon
                                                        const std::vector<ActiveJammerInput>& jammers) const {
     CorrelatorResult res = {};
 
-    float Rc_chips_s = 1.023e6f;
-    float CRi_dBW    = -158.5f;
-    getSignalProperties(rxCfg.signalType, Rc_chips_s, CRi_dBW);
+    float Rc_chips_s  = 1.023e6f;
+    float CRi_dBW     = -158.5f;
+    float sigFreq_MHz = 1575.42f;
+    getSignalProperties(rxCfg.signalType, Rc_chips_s, CRi_dBW, sigFreq_MHz);
 
     res.chipRate_Rc              = Rc_chips_s;
     res.minReceivedPower_CRi_dBW = CRi_dBW;
@@ -198,11 +207,22 @@ CorrelatorResult JammingCorrelator::evaluateCorrelator(const ReceiverFrontEndCon
 
         sum_Jr_W += std::pow(10.0, static_cast<double>(item.Jr_dBW) / 10.0);
 
-        // Daya RF di input LNA analog (sebelum implementation loss & mitigasi digital)
+        // Daya RF di input LNA analog (sebelum bandpass filter out-of-band & mitigasi digital)
         const double Ci_rf_dBW = static_cast<double>(item.Jr_dBW) + static_cast<double>(eff_GJ_dB);
-        // Eq. (9.21) - Daya interferensi di korelator setelah front-end loss L_dB (Kaplan p. 562)
-        double Ci_dBW          = Ci_rf_dBW - static_cast<double>(rxCfg.implLoss_dB);
-        bool skipInterference  = false;
+
+        // Cek In-Band vs Out-of-Band antar Konstelasi - Groves Section 7.3.1 (p. 279) & Table 8.4-8.12
+        const float jamBw_MHz = (jam.sig.waveform == JammerWaveformType::WIDEBAND_BLWN_CUSTOM)
+                                    ? (jam.sig.customBandwidth_Hz * 1.0e-6f)
+                                    : (2.0f * Rc_chips_s * 1.0e-6f);
+        const float rxHalfBw_MHz = 0.5f * (rxCfg.frontEndBandwidth_Hz * 1.0e-6f + jamBw_MHz);
+        const float freqDiff_MHz = (jam.prop.jammerFreq_MHz > 100.0f)
+                                       ? std::abs(jam.prop.jammerFreq_MHz - sigFreq_MHz)
+                                       : 0.0f;
+        const double outOfBandAttn_dB = (freqDiff_MHz > rxHalfBw_MHz) ? -50.0 : 0.0;
+
+        // Eq. (9.21) - Daya interferensi di korelator setelah bandpass filter & front-end loss L_dB (Kaplan p. 562)
+        double Ci_dBW         = Ci_rf_dBW + outOfBandAttn_dB - static_cast<double>(rxCfg.implLoss_dB);
+        bool skipInterference = false;
 
         // Section 9.2.3.1 (Kaplan p. 586) & Section 10.3.3 (Groves p. 454) - Pulsed Jammer & Pulse Blanking
         if (jam.sig.waveform == JammerWaveformType::WIDEBAND_PULSED) {
@@ -211,9 +231,6 @@ CorrelatorResult JammingCorrelator::evaluateCorrelator(const ReceiverFrontEndCon
                 totalBlankedFraction = std::min(0.95, totalBlankedFraction + dc);
                 skipInterference     = true;
             } else {
-                // [DITERTIBKAN] Kaplan p. 586: Tanpa pulse blanking / instant recovery AGC,
-                // LNA analog terhantam daya puncak pulsa (Ci_rf_dBW), sedangkan di korelator
-                // daya interferensi dirata-ratakan oleh duty cycle (dc_dB).
                 const double dc_dB = 10.0 * std::log10(dc);
                 Ci_dBW       += dc_dB;
                 sum_Ci_lna_W += std::pow(10.0, Ci_rf_dBW / 10.0);
@@ -227,8 +244,6 @@ CorrelatorResult JammingCorrelator::evaluateCorrelator(const ReceiverFrontEndCon
             if (rxCfg.enableNarrowbandExcision && Ci_dBW > static_cast<double>(res.Nt_dBW)) {
                 Ci_dBW = static_cast<double>(res.Nt_dBW);
             }
-            // [DITERTIBKAN] Kaplan p. 578 & 586: GPS L1 C/A tetap berisiko CW leak-through
-            // MESKIPUN telah ditekan ke thermal noise floor (N_t)_dB oleh narrowband excision!
             if (rxCfg.signalType == GNSSSignalType::GPS_L1_CA &&
                 Ci_dBW >= static_cast<double>(res.Nt_dBW) - 1.0) {
                 res.isCWLeakthroughRisk = true;

@@ -7,13 +7,16 @@ GNSSConstellation::GNSSConstellation() {}
 
 ConstellationConfig GNSSConstellation::createDefaultConfig() {
     ConstellationConfig cfg = {};
-    cfg.enableGPS            = true;
-    cfg.enableGLONASS        = true;
-    cfg.enableGalileo        = true;
-    cfg.enableBeiDou         = true;
-    cfg.elevationMask_deg    = 5.0f;    // Groves Section 8.1.4 (p. 310) & Kaplan Section 9.2.2.2 (p. 562)
-    cfg.enableBodyMasking    = true;
-    cfg.solveInterSystemBias = false;   // false = broadcast time offset diketahui (Groves Section 8.4.5, p. 330)
+    cfg.enableGPS               = true;
+    cfg.enableGLONASS           = true;
+    cfg.enableGalileo           = true;
+    cfg.enableBeiDou            = true;
+    cfg.elevationMask_deg       = 10.0f;   // Standar drone PX4/Mission Planner (Groves Section 8.1.4: 5-15 deg)
+    cfg.enableBodyMasking       = true;
+    cfg.solveInterSystemBias    = false;   // false = broadcast time offset diketahui (Groves Section 8.4.5, p. 330)
+    cfg.useWeightedLeastSquares = true;    // true = WLS P_ned = (H_G^T * W * H_G)^(-1)
+    cfg.nominalUERE_m           = 2.0f;    // 1-sigma nominal UERE pada zenit (m)
+    cfg.maxTrackedChannels      = 16;      // Realistis modul GNSS drone (u-blox M8/M9: ~12-16 SV aktif di fix)
     return cfg;
 }
 
@@ -173,7 +176,9 @@ ConstellationEpochResult GNSSConstellation::evaluateFromTLE(double unixTime_s,
                                                             const std::vector<ActiveJammerInput>& activeJammers,
                                                             const ConstellationConfig& constCfg,
                                                             float losAccel_m_s2,
-                                                            float losJerk_m_s3) const {
+                                                            float losJerk_m_s3,
+                                                            const Eigen::Vector3f* accel_ned_m_s2,
+                                                            const Eigen::Vector3f* jerk_ned_m_s3) const {
     std::vector<SatelliteECEFInput> satList;
     satList.reserve(tleList.size());
 
@@ -191,7 +196,8 @@ ConstellationEpochResult GNSSConstellation::evaluateFromTLE(double unixTime_s,
     }
 
     return evaluateFromECEF(L_b, lambda_b, h_b, cn_b, satList, baseRxCfg, baseTrkCfg,
-                            activeJammers, constCfg, losAccel_m_s2, losJerk_m_s3);
+                            activeJammers, constCfg, losAccel_m_s2, losJerk_m_s3,
+                            accel_ned_m_s2, jerk_ned_m_s3);
 }
 
 // =========================================================================================
@@ -206,15 +212,20 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
                                                              const std::vector<ActiveJammerInput>& activeJammers,
                                                              const ConstellationConfig& constCfg,
                                                              float losAccel_m_s2,
-                                                             float losJerk_m_s3) const {
+                                                             float losJerk_m_s3,
+                                                             const Eigen::Vector3f* accel_ned_m_s2,
+                                                             const Eigen::Vector3f* jerk_ned_m_s3) const {
     ConstellationEpochResult res = {};
     res.hdop = 99.9f; res.vdop = 99.9f; res.pdop = 99.9f; res.gdop = 99.9f;
     res.ndop = 99.9f; res.edop = 99.9f; res.tdop = 99.9f;
+    res.sigma_pos_total_ned_m.setZero();
     res.sigma_pos_excess_ned_m.setZero();
     res.sigma_vel_excess_ned_m_s.setZero();
 
     const Eigen::Vector3d r_eb_e = curvilinearToECEF(L_b, lambda_b, h_b);
     const Eigen::Matrix3d Ce_n   = computeCen(L_b, lambda_b);
+    const double mask_rad        = static_cast<double>(std::max(0.0f, constCfg.elevationMask_deg)) * DEG2RAD;
+    const float safeUere_m       = std::max(constCfg.nominalUERE_m, 0.25f);
 
     res.channels.reserve(satList.size());
 
@@ -251,6 +262,12 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
         ch.u_as_n       = u_n_d.cast<float>();
         ch.slantRange_m = static_cast<float>(range_m);
 
+        // Radius jangkauan pancaran satelit (surface visibility footprint utk elev >= mask_rad)
+        const double r_sat_norm = std::max(sat.r_es_e_m.norm(), R_0 + 1000.0);
+        const double cos_arg    = std::max(-1.0, std::min(1.0, (R_0 / r_sat_norm) * std::cos(mask_rad)));
+        const double psi_rad    = std::max(0.0, std::acos(cos_arg) - mask_rad);
+        ch.footprintRadius_km   = static_cast<float>((psi_rad * R_0) / 1000.0);
+
         // Eq. (8.57) - Satellite Elevation & Azimuth in Local NED (Groves p. 344)
         const double elev_ned_rad = -std::asin(std::max(-1.0, std::min(u_n_d(2), 1.0)));
         const double azim_ned_rad =  std::atan2(u_n_d(1), u_n_d(0));
@@ -278,6 +295,7 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
             ch.isVisible   = false;
             ch.lockState   = TrackingLockState::LOST_LOCK;
             ch.visualState = SatelliteVisualState::OBSTRUCTED_NLOS;
+            res.obstructedCount++;
             res.channels.push_back(ch);
             continue;
         }
@@ -297,12 +315,28 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
                                     ch.signalType == GNSSSignalType::GPS_L5_Q5 ||
                                     ch.signalType == GNSSSignalType::GPS_L1C_PILOT);
 
+        // Proyeksi dinamika wahana per-satelit sepanjang vektor LOS jika vektor 3D diberikan
+        const float svLosAccel = (accel_ned_m_s2 != nullptr)
+                                     ? std::abs(accel_ned_m_s2->dot(ch.u_as_n))
+                                     : losAccel_m_s2;
+        const float svLosJerk  = (jerk_ned_m_s3 != nullptr)
+                                     ? std::abs(jerk_ned_m_s3->dot(ch.u_as_n))
+                                     : losJerk_m_s3;
+
         const CorrelatorResult cRes   = corrModule.evaluateCorrelator(svRxCfg, activeJammers);
         const TrackingLoopResult tRes = trkModule.evaluateTrackingLoop(svRxCfg, cRes, svTrkCfg,
-                                                                       losAccel_m_s2, losJerk_m_s3);
+                                                                       svLosAccel, svLosJerk);
+
+        // Model UERE nominal bergantung elevasi (iono/tropo/multipath ~ 1/sin(E)) + noise tracking
+        const float sinElevClamp   = std::max(static_cast<float>(std::sin(elev_ned_rad)), 0.15f);
+        const float sigma_env_m    = safeUere_m / sinElevClamp;
+        const float sigma_tot_m    = std::sqrt(sigma_env_m * sigma_env_m +
+                                               tRes.sigma_rho_total_m * tRes.sigma_rho_total_m);
 
         ch.eff_CN0_dBHz            = cRes.effective_CN0_dBHz;
+        ch.sigma_rho_total_m       = sigma_tot_m;
         ch.sigma_rho_excess_m      = tRes.sigma_rho_excess_m;
+        ch.sigma_rhodot_total_m_s  = std::max(tRes.sigma_rhodot_total_m_s, 0.02f);
         ch.sigma_rhodot_excess_m_s = tRes.sigma_rhodot_excess_m_s;
         ch.lockState               = tRes.lockState;
 
@@ -325,6 +359,63 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
         }
 
         res.channels.push_back(ch);
+    }
+
+    // Seleksi kanal aktif realistis receiver GNSS (seperti u-blox M8/M9/PX4: batas maxTrackedChannels)
+    // Menjaga keseimbangan antar-konstelasi (ambil minimal 2 satelit terbaik per konstelasi lalu isi sisa terbaik)
+    if (constCfg.maxTrackedChannels > 0 &&
+        static_cast<int>(lockedPosIndices.size()) > constCfg.maxTrackedChannels) {
+        const int maxCh = constCfg.maxTrackedChannels;
+        auto scoreChannel = [&](size_t idx) -> float {
+            const SatelliteChannelStatus& c = res.channels[idx];
+            return c.elev_ned_deg * 0.65f + c.eff_CN0_dBHz;
+        };
+
+        std::vector<size_t> sortedAll = lockedPosIndices;
+        std::sort(sortedAll.begin(), sortedAll.end(), [&](size_t a, size_t b) {
+            return scoreChannel(a) > scoreChannel(b);
+        });
+
+        std::vector<size_t> selected;
+        selected.reserve(static_cast<size_t>(maxCh));
+        std::vector<bool> picked(res.channels.size(), false);
+        int perConstCount[4] = {0, 0, 0, 0};
+
+        // Pass 1: ambil hingga 3 satelit kualitas tertinggi dari tiap konstelasi agar multi-GNSS seimbang
+        for (size_t k = 0; k < sortedAll.size() && static_cast<int>(selected.size()) < maxCh; ++k) {
+            const size_t idx = sortedAll[k];
+            const int ci = static_cast<int>(res.channels[idx].constellation);
+            if (ci >= 0 && ci < 4 && perConstCount[ci] < 3) {
+                selected.push_back(idx);
+                picked[idx] = true;
+                perConstCount[ci]++;
+            }
+        }
+        // Pass 2: isi sisa slot kanal dengan satelit skor tertinggi berikutnya
+        for (size_t k = 0; k < sortedAll.size() && static_cast<int>(selected.size()) < maxCh; ++k) {
+            const size_t idx = sortedAll[k];
+            if (!picked[idx]) {
+                selected.push_back(idx);
+                picked[idx] = true;
+            }
+        }
+
+        // Tandai hanya kanal terpilih sebagai isUsedInFix = true dan bangun ulang lockedVelIndices & activeConstSet
+        std::set<size_t> velSet(lockedVelIndices.begin(), lockedVelIndices.end());
+        for (size_t k = 0; k < lockedPosIndices.size(); ++k) {
+            const size_t idx = lockedPosIndices[k];
+            res.channels[idx].isUsedInFix = picked[idx];
+        }
+        lockedPosIndices = selected;
+        lockedVelIndices.clear();
+        activeConstSet.clear();
+        for (size_t k = 0; k < lockedPosIndices.size(); ++k) {
+            const size_t idx = lockedPosIndices[k];
+            activeConstSet.insert(static_cast<int>(res.channels[idx].constellation));
+            if (velSet.count(idx) > 0) {
+                lockedVelIndices.push_back(idx);
+            }
+        }
     }
 
     res.lockedCount              = static_cast<int>(lockedPosIndices.size());
@@ -359,7 +450,9 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
     // =====================================================================================
     const int m = res.lockedCount;
     Eigen::MatrixXd H_G = Eigen::MatrixXd::Zero(m, numParams);
-    Eigen::VectorXd var_rho_ex = Eigen::VectorXd::Zero(m);
+    Eigen::VectorXd var_rho_tot = Eigen::VectorXd::Zero(m);
+    Eigen::VectorXd var_rho_ex  = Eigen::VectorXd::Zero(m);
+    Eigen::VectorXd w_pos       = Eigen::VectorXd::Ones(m);
 
     for (int r = 0; r < m; ++r) {
         const SatelliteChannelStatus& ch = res.channels[lockedPosIndices[static_cast<size_t>(r)]];
@@ -368,7 +461,10 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
         H_G(r, 2) = -static_cast<double>(ch.u_as_n(2));
         H_G(r, 3 + getClockColIndex(ch.constellation)) = 1.0;
 
-        var_rho_ex(r) = static_cast<double>(ch.sigma_rho_excess_m) * static_cast<double>(ch.sigma_rho_excess_m);
+        const double sigTot = std::max(static_cast<double>(ch.sigma_rho_total_m), 0.1);
+        var_rho_tot(r) = sigTot * sigTot;
+        var_rho_ex(r)  = static_cast<double>(ch.sigma_rho_excess_m) * static_cast<double>(ch.sigma_rho_excess_m);
+        w_pos(r)       = constCfg.useWeightedLeastSquares ? (1.0 / var_rho_tot(r)) : 1.0;
     }
 
     // Eq. (7.50)-(7.57) - Cofactor Matrix Pi = (H_G^T * H_G)^(-1) untuk Real-Time DOP (Groves p. 295-296)
@@ -397,13 +493,31 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
     res.tdop          = static_cast<float>(std::sqrt(D_T2));
     res.gdop          = static_cast<float>(std::sqrt(D_N2 + D_E2 + D_D2 + D_T2));
 
-    // Eq. (7.47) - Heteroscedastic Position Error Covariance P_pos = Pi * H_G^T * R_ex * H_G * Pi (Groves p. 293)
-    const Eigen::MatrixXd K_ls  = Pi * H_G.transpose();
-    const Eigen::MatrixXd P_pos = K_ls * var_rho_ex.asDiagonal() * K_ls.transpose();
+    // WLS Covariance P_pos_tot = (H_G^T * W * H_G)^(-1) & WLS Excess Covariance (Groves Eq. 7.47 / Flowchart)
+    const Eigen::MatrixXd HtWH = H_G.transpose() * w_pos.asDiagonal() * H_G;
+    Eigen::FullPivLU<Eigen::MatrixXd> luW(HtWH);
+    Eigen::MatrixXd K_est;
+    Eigen::MatrixXd P_pos_tot;
 
-    const float sig_pN = static_cast<float>(std::sqrt(std::max(P_pos(0, 0), 0.0)));
-    const float sig_pE = static_cast<float>(std::sqrt(std::max(P_pos(1, 1), 0.0)));
-    const float sig_pD = static_cast<float>(std::sqrt(std::max(P_pos(2, 2), 0.0)));
+    if (constCfg.useWeightedLeastSquares && luW.isInvertible() && std::abs(luW.determinant()) >= 1.0e-18) {
+        P_pos_tot = luW.inverse();
+        K_est     = P_pos_tot * H_G.transpose() * w_pos.asDiagonal();
+    } else {
+        K_est     = Pi * H_G.transpose();
+        P_pos_tot = K_est * var_rho_tot.asDiagonal() * K_est.transpose();
+    }
+    const Eigen::MatrixXd P_pos_ex = K_est * var_rho_ex.asDiagonal() * K_est.transpose();
+
+    const float sig_tN = static_cast<float>(std::sqrt(std::max(P_pos_tot(0, 0), 0.0)));
+    const float sig_tE = static_cast<float>(std::sqrt(std::max(P_pos_tot(1, 1), 0.0)));
+    const float sig_tD = static_cast<float>(std::sqrt(std::max(P_pos_tot(2, 2), 0.0)));
+    res.sigma_pos_total_ned_m = Eigen::Vector3f(sig_tN, sig_tE, sig_tD);
+    res.eph_total_m           = std::sqrt(sig_tN * sig_tN + sig_tE * sig_tE);
+    res.epv_total_m           = sig_tD;
+
+    const float sig_pN = static_cast<float>(std::sqrt(std::max(P_pos_ex(0, 0), 0.0)));
+    const float sig_pE = static_cast<float>(std::sqrt(std::max(P_pos_ex(1, 1), 0.0)));
+    const float sig_pD = static_cast<float>(std::sqrt(std::max(P_pos_ex(2, 2), 0.0)));
 
     res.sigma_pos_excess_ned_m = Eigen::Vector3f(sig_pN, sig_pE, sig_pD);
     res.eph_excess_m           = std::sqrt(sig_pN * sig_pN + sig_pE * sig_pE);
@@ -414,6 +528,7 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
     if (mv >= numParams) {
         Eigen::MatrixXd H_v = Eigen::MatrixXd::Zero(mv, numParams);
         Eigen::VectorXd var_vel_ex = Eigen::VectorXd::Zero(mv);
+        Eigen::VectorXd w_vel      = Eigen::VectorXd::Ones(mv);
 
         for (int r = 0; r < mv; ++r) {
             const SatelliteChannelStatus& ch = res.channels[lockedVelIndices[static_cast<size_t>(r)]];
@@ -422,15 +537,17 @@ ConstellationEpochResult GNSSConstellation::evaluateFromECEF(double L_b, double 
             H_v(r, 2) = -static_cast<double>(ch.u_as_n(2));
             H_v(r, 3 + getClockColIndex(ch.constellation)) = 1.0;
 
+            const double sigVTot = std::max(static_cast<double>(ch.sigma_rhodot_total_m_s), 0.01);
             var_vel_ex(r) = static_cast<double>(ch.sigma_rhodot_excess_m_s) *
                             static_cast<double>(ch.sigma_rhodot_excess_m_s);
+            w_vel(r)      = constCfg.useWeightedLeastSquares ? (1.0 / (sigVTot * sigVTot)) : 1.0;
         }
 
-        const Eigen::MatrixXd HvHv = H_v.transpose() * H_v;
-        Eigen::FullPivLU<Eigen::MatrixXd> luv(HvHv);
-        if (luv.isInvertible() && std::abs(luv.determinant()) >= 1.0e-12) {
+        const Eigen::MatrixXd HvWHv = H_v.transpose() * w_vel.asDiagonal() * H_v;
+        Eigen::FullPivLU<Eigen::MatrixXd> luv(HvWHv);
+        if (luv.isInvertible() && std::abs(luv.determinant()) >= 1.0e-18) {
             const Eigen::MatrixXd Piv   = luv.inverse();
-            const Eigen::MatrixXd Kv_ls = Piv * H_v.transpose();
+            const Eigen::MatrixXd Kv_ls = Piv * H_v.transpose() * w_vel.asDiagonal();
             const Eigen::MatrixXd P_vel = Kv_ls * var_vel_ex.asDiagonal() * Kv_ls.transpose();
 
             const float sig_vN = static_cast<float>(std::sqrt(std::max(P_vel(0, 0), 0.0)));

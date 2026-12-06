@@ -170,7 +170,7 @@ CMakeFiles/ins_sim.dir/Sim/main.cpp.obj: \
  c:\mingw\include\olectlid.h c:\mingw\include\oleauto.h \
  c:\mingw\include\oaidl.h c:\mingw\include\oleidl.h \
  E:\Tugas\ Akhir\New\ Firmware\Sim\SensorReader.h \
- E:/Tugas\ Akhir/New\ Firmware/Core/Sens.h \
+ E:/Tugas\ Akhir/New\ Firmware/core/Sens.h \
  e:\tugas\ akhir\new\ firmware\core\imupreprocessing.h \
  E:/Tugas\ Akhir/New\ Firmware/Eigen/Dense \
  E:/Tugas\ Akhir/New\ Firmware/Eigen/Core \

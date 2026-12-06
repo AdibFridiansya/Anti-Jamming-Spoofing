@@ -3,8 +3,8 @@ eigen/
 Eigen.rar
 sim/data/output_csv_dataset/
 
-# Runtime & WebView caches (exceeds GitHub 100 MB limit)
-studio/cache/
+# Python simulation moved to separate repo (Anti-Jam-Spoof-Studio)
+studio/
 
 # Python bytecode & temp artifacts
 __pycache__/

@@ -141,126 +141,6 @@ run/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/build
 .PHONY : run/fast
 
-Attack/Jam/JammingCorrelator.obj: Attack/Jam/JammingCorrelator.cpp.obj
-.PHONY : Attack/Jam/JammingCorrelator.obj
-
-# target to build an object file
-Attack/Jam/JammingCorrelator.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.obj
-.PHONY : Attack/Jam/JammingCorrelator.cpp.obj
-
-Attack/Jam/JammingCorrelator.i: Attack/Jam/JammingCorrelator.cpp.i
-.PHONY : Attack/Jam/JammingCorrelator.i
-
-# target to preprocess a source file
-Attack/Jam/JammingCorrelator.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.i
-.PHONY : Attack/Jam/JammingCorrelator.cpp.i
-
-Attack/Jam/JammingCorrelator.s: Attack/Jam/JammingCorrelator.cpp.s
-.PHONY : Attack/Jam/JammingCorrelator.s
-
-# target to generate assembly for a file
-Attack/Jam/JammingCorrelator.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingCorrelator.cpp.s
-.PHONY : Attack/Jam/JammingCorrelator.cpp.s
-
-Attack/Jam/JammingEngine.obj: Attack/Jam/JammingEngine.cpp.obj
-.PHONY : Attack/Jam/JammingEngine.obj
-
-# target to build an object file
-Attack/Jam/JammingEngine.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.obj
-.PHONY : Attack/Jam/JammingEngine.cpp.obj
-
-Attack/Jam/JammingEngine.i: Attack/Jam/JammingEngine.cpp.i
-.PHONY : Attack/Jam/JammingEngine.i
-
-# target to preprocess a source file
-Attack/Jam/JammingEngine.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.i
-.PHONY : Attack/Jam/JammingEngine.cpp.i
-
-Attack/Jam/JammingEngine.s: Attack/Jam/JammingEngine.cpp.s
-.PHONY : Attack/Jam/JammingEngine.s
-
-# target to generate assembly for a file
-Attack/Jam/JammingEngine.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingEngine.cpp.s
-.PHONY : Attack/Jam/JammingEngine.cpp.s
-
-Attack/Jam/JammingPropagation.obj: Attack/Jam/JammingPropagation.cpp.obj
-.PHONY : Attack/Jam/JammingPropagation.obj
-
-# target to build an object file
-Attack/Jam/JammingPropagation.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.obj
-.PHONY : Attack/Jam/JammingPropagation.cpp.obj
-
-Attack/Jam/JammingPropagation.i: Attack/Jam/JammingPropagation.cpp.i
-.PHONY : Attack/Jam/JammingPropagation.i
-
-# target to preprocess a source file
-Attack/Jam/JammingPropagation.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.i
-.PHONY : Attack/Jam/JammingPropagation.cpp.i
-
-Attack/Jam/JammingPropagation.s: Attack/Jam/JammingPropagation.cpp.s
-.PHONY : Attack/Jam/JammingPropagation.s
-
-# target to generate assembly for a file
-Attack/Jam/JammingPropagation.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingPropagation.cpp.s
-.PHONY : Attack/Jam/JammingPropagation.cpp.s
-
-Attack/Jam/JammingTrackingLoop.obj: Attack/Jam/JammingTrackingLoop.cpp.obj
-.PHONY : Attack/Jam/JammingTrackingLoop.obj
-
-# target to build an object file
-Attack/Jam/JammingTrackingLoop.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.obj
-.PHONY : Attack/Jam/JammingTrackingLoop.cpp.obj
-
-Attack/Jam/JammingTrackingLoop.i: Attack/Jam/JammingTrackingLoop.cpp.i
-.PHONY : Attack/Jam/JammingTrackingLoop.i
-
-# target to preprocess a source file
-Attack/Jam/JammingTrackingLoop.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.i
-.PHONY : Attack/Jam/JammingTrackingLoop.cpp.i
-
-Attack/Jam/JammingTrackingLoop.s: Attack/Jam/JammingTrackingLoop.cpp.s
-.PHONY : Attack/Jam/JammingTrackingLoop.s
-
-# target to generate assembly for a file
-Attack/Jam/JammingTrackingLoop.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/JammingTrackingLoop.cpp.s
-.PHONY : Attack/Jam/JammingTrackingLoop.cpp.s
-
-Attack/Jam/run.obj: Attack/Jam/run.cpp.obj
-.PHONY : Attack/Jam/run.obj
-
-# target to build an object file
-Attack/Jam/run.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/run.cpp.obj
-.PHONY : Attack/Jam/run.cpp.obj
-
-Attack/Jam/run.i: Attack/Jam/run.cpp.i
-.PHONY : Attack/Jam/run.i
-
-# target to preprocess a source file
-Attack/Jam/run.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/run.cpp.i
-.PHONY : Attack/Jam/run.cpp.i
-
-Attack/Jam/run.s: Attack/Jam/run.cpp.s
-.PHONY : Attack/Jam/run.s
-
-# target to generate assembly for a file
-Attack/Jam/run.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/Attack/Jam/run.cpp.s
-.PHONY : Attack/Jam/run.cpp.s
-
 Core/ExtendedKF.obj: Core/ExtendedKF.cpp.obj
 .PHONY : Core/ExtendedKF.obj
 
@@ -381,6 +261,150 @@ Sim/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Sim/main.cpp.s
 .PHONY : Sim/main.cpp.s
 
+model/Jam/JammingCorrelator.obj: model/Jam/JammingCorrelator.cpp.obj
+.PHONY : model/Jam/JammingCorrelator.obj
+
+# target to build an object file
+model/Jam/JammingCorrelator.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj
+.PHONY : model/Jam/JammingCorrelator.cpp.obj
+
+model/Jam/JammingCorrelator.i: model/Jam/JammingCorrelator.cpp.i
+.PHONY : model/Jam/JammingCorrelator.i
+
+# target to preprocess a source file
+model/Jam/JammingCorrelator.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.i
+.PHONY : model/Jam/JammingCorrelator.cpp.i
+
+model/Jam/JammingCorrelator.s: model/Jam/JammingCorrelator.cpp.s
+.PHONY : model/Jam/JammingCorrelator.s
+
+# target to generate assembly for a file
+model/Jam/JammingCorrelator.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.s
+.PHONY : model/Jam/JammingCorrelator.cpp.s
+
+model/Jam/JammingEngine.obj: model/Jam/JammingEngine.cpp.obj
+.PHONY : model/Jam/JammingEngine.obj
+
+# target to build an object file
+model/Jam/JammingEngine.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj
+.PHONY : model/Jam/JammingEngine.cpp.obj
+
+model/Jam/JammingEngine.i: model/Jam/JammingEngine.cpp.i
+.PHONY : model/Jam/JammingEngine.i
+
+# target to preprocess a source file
+model/Jam/JammingEngine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.i
+.PHONY : model/Jam/JammingEngine.cpp.i
+
+model/Jam/JammingEngine.s: model/Jam/JammingEngine.cpp.s
+.PHONY : model/Jam/JammingEngine.s
+
+# target to generate assembly for a file
+model/Jam/JammingEngine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.s
+.PHONY : model/Jam/JammingEngine.cpp.s
+
+model/Jam/JammingPropagation.obj: model/Jam/JammingPropagation.cpp.obj
+.PHONY : model/Jam/JammingPropagation.obj
+
+# target to build an object file
+model/Jam/JammingPropagation.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj
+.PHONY : model/Jam/JammingPropagation.cpp.obj
+
+model/Jam/JammingPropagation.i: model/Jam/JammingPropagation.cpp.i
+.PHONY : model/Jam/JammingPropagation.i
+
+# target to preprocess a source file
+model/Jam/JammingPropagation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.i
+.PHONY : model/Jam/JammingPropagation.cpp.i
+
+model/Jam/JammingPropagation.s: model/Jam/JammingPropagation.cpp.s
+.PHONY : model/Jam/JammingPropagation.s
+
+# target to generate assembly for a file
+model/Jam/JammingPropagation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.s
+.PHONY : model/Jam/JammingPropagation.cpp.s
+
+model/Jam/JammingTrackingLoop.obj: model/Jam/JammingTrackingLoop.cpp.obj
+.PHONY : model/Jam/JammingTrackingLoop.obj
+
+# target to build an object file
+model/Jam/JammingTrackingLoop.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj
+.PHONY : model/Jam/JammingTrackingLoop.cpp.obj
+
+model/Jam/JammingTrackingLoop.i: model/Jam/JammingTrackingLoop.cpp.i
+.PHONY : model/Jam/JammingTrackingLoop.i
+
+# target to preprocess a source file
+model/Jam/JammingTrackingLoop.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.i
+.PHONY : model/Jam/JammingTrackingLoop.cpp.i
+
+model/Jam/JammingTrackingLoop.s: model/Jam/JammingTrackingLoop.cpp.s
+.PHONY : model/Jam/JammingTrackingLoop.s
+
+# target to generate assembly for a file
+model/Jam/JammingTrackingLoop.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.s
+.PHONY : model/Jam/JammingTrackingLoop.cpp.s
+
+model/Jam/run.obj: model/Jam/run.cpp.obj
+.PHONY : model/Jam/run.obj
+
+# target to build an object file
+model/Jam/run.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/run.cpp.obj
+.PHONY : model/Jam/run.cpp.obj
+
+model/Jam/run.i: model/Jam/run.cpp.i
+.PHONY : model/Jam/run.i
+
+# target to preprocess a source file
+model/Jam/run.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/run.cpp.i
+.PHONY : model/Jam/run.cpp.i
+
+model/Jam/run.s: model/Jam/run.cpp.s
+.PHONY : model/Jam/run.s
+
+# target to generate assembly for a file
+model/Jam/run.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/run.cpp.s
+.PHONY : model/Jam/run.cpp.s
+
+model/Spoof/GNSSConstellation.obj: model/Spoof/GNSSConstellation.cpp.obj
+.PHONY : model/Spoof/GNSSConstellation.obj
+
+# target to build an object file
+model/Spoof/GNSSConstellation.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj
+.PHONY : model/Spoof/GNSSConstellation.cpp.obj
+
+model/Spoof/GNSSConstellation.i: model/Spoof/GNSSConstellation.cpp.i
+.PHONY : model/Spoof/GNSSConstellation.i
+
+# target to preprocess a source file
+model/Spoof/GNSSConstellation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.i
+.PHONY : model/Spoof/GNSSConstellation.cpp.i
+
+model/Spoof/GNSSConstellation.s: model/Spoof/GNSSConstellation.cpp.s
+.PHONY : model/Spoof/GNSSConstellation.s
+
+# target to generate assembly for a file
+model/Spoof/GNSSConstellation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.s
+.PHONY : model/Spoof/GNSSConstellation.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -391,21 +415,6 @@ help:
 	@echo ... rebuild_cache
 	@echo ... ins_sim
 	@echo ... run
-	@echo ... Attack/Jam/JammingCorrelator.obj
-	@echo ... Attack/Jam/JammingCorrelator.i
-	@echo ... Attack/Jam/JammingCorrelator.s
-	@echo ... Attack/Jam/JammingEngine.obj
-	@echo ... Attack/Jam/JammingEngine.i
-	@echo ... Attack/Jam/JammingEngine.s
-	@echo ... Attack/Jam/JammingPropagation.obj
-	@echo ... Attack/Jam/JammingPropagation.i
-	@echo ... Attack/Jam/JammingPropagation.s
-	@echo ... Attack/Jam/JammingTrackingLoop.obj
-	@echo ... Attack/Jam/JammingTrackingLoop.i
-	@echo ... Attack/Jam/JammingTrackingLoop.s
-	@echo ... Attack/Jam/run.obj
-	@echo ... Attack/Jam/run.i
-	@echo ... Attack/Jam/run.s
 	@echo ... Core/ExtendedKF.obj
 	@echo ... Core/ExtendedKF.i
 	@echo ... Core/ExtendedKF.s
@@ -421,6 +430,24 @@ help:
 	@echo ... Sim/main.obj
 	@echo ... Sim/main.i
 	@echo ... Sim/main.s
+	@echo ... model/Jam/JammingCorrelator.obj
+	@echo ... model/Jam/JammingCorrelator.i
+	@echo ... model/Jam/JammingCorrelator.s
+	@echo ... model/Jam/JammingEngine.obj
+	@echo ... model/Jam/JammingEngine.i
+	@echo ... model/Jam/JammingEngine.s
+	@echo ... model/Jam/JammingPropagation.obj
+	@echo ... model/Jam/JammingPropagation.i
+	@echo ... model/Jam/JammingPropagation.s
+	@echo ... model/Jam/JammingTrackingLoop.obj
+	@echo ... model/Jam/JammingTrackingLoop.i
+	@echo ... model/Jam/JammingTrackingLoop.s
+	@echo ... model/Jam/run.obj
+	@echo ... model/Jam/run.i
+	@echo ... model/Jam/run.s
+	@echo ... model/Spoof/GNSSConstellation.obj
+	@echo ... model/Spoof/GNSSConstellation.i
+	@echo ... model/Spoof/GNSSConstellation.s
 .PHONY : help
 
 

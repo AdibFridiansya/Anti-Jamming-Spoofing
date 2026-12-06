@@ -23,13 +23,12 @@ float JammingPropagation::computeFreeSpaceLoss(float d_m, float freq_MHz) const 
     return static_cast<float>(Lp_dB);
 }
 
-// Eq. (9.28) - (9.33) - Hata & Modified Hata Path Loss Models (Kaplan PDF 1, p. 574-575 / PDF p. 26-27)
+// Eq. (9.28) - (9.33) - Hata & Modified Hata Path Loss Models (Kaplan PDF 1, p. 574-575)
 float JammingPropagation::computeHataLoss(float d_km, float freq_MHz,
                                           float h_base_m, float h_mobile_m,
                                           PropagationModelType modelType) const {
     const double f  = std::max(static_cast<double>(freq_MHz), 150.0);
     const double hb = std::max(static_cast<double>(h_base_m), 1.0);
-    // Domain empiris tinggi antena penerima Hata: 1 m <= h_m <= 10 m (Kaplan p. 573 & 595)
     const double hm = std::max(1.0, std::min(static_cast<double>(h_mobile_m), 10.0));
     const double d  = std::max(static_cast<double>(d_km), 0.001);
 
@@ -63,20 +62,18 @@ float JammingPropagation::computeHataLoss(float d_km, float freq_MHz,
         L_out_dB = LpN_dB - 4.78 * (log_f * log_f) + 18.33 * log_f - 40.94;
     }
 
-    // Batas bawah fisika: rugi lintasan tidak lebih rendah dari Free-Space Path Loss
     const double fspl_dB = static_cast<double>(computeFreeSpaceLoss(static_cast<float>(d * 1000.0),
                                                                     static_cast<float>(f)));
     return static_cast<float>(std::max(L_out_dB, fspl_dB));
 }
 
-// Eq. (9.55) & Table 9.12 - Erceg Propagation Loss Model (Kaplan PDF 1, p. 594-596 / PDF p. 46-48)
+// Eq. (9.55) & Table 9.12 - Erceg Propagation Loss Model (Kaplan PDF 1, p. 594-596)
 float JammingPropagation::computeErcegLoss(float d_m, float freq_MHz,
                                            float h_base_m,
                                            PropagationModelType modelType) const {
     const double d0     = 100.0;
     const double safe_d = std::max(static_cast<double>(d_m), 1.0);
 
-    // Model Erceg valid untuk d >= d_0 = 100 m; gunakan FSPL untuk jarak dekat
     if (safe_d <= d0) {
         return computeFreeSpaceLoss(static_cast<float>(safe_d), freq_MHz);
     }
@@ -91,11 +88,8 @@ float JammingPropagation::computeErcegLoss(float d_m, float freq_MHz,
         a = 3.6; b = 0.0050; c_erc = 20.0; mu_s = 8.2;
     }
 
-    const double A        = static_cast<double>(computeFreeSpaceLoss(static_cast<float>(d0), freq_MHz));
-    const double mu_gamma = a - b * ht + (c_erc / ht);
-
-    // [DITERTIBKAN] Eq. (9.55) & Figure 9.11 (Kaplan p. 594-596):
-    // L = A + 10 * mu_gamma * log10(d / d_0) + mu_s (wajib sertakan mu_s sesuai Table 9.12)
+    const double A          = static_cast<double>(computeFreeSpaceLoss(static_cast<float>(d0), freq_MHz));
+    const double mu_gamma   = a - b * ht + (c_erc / ht);
     const double L_erceg_dB = A + 10.0 * mu_gamma * std::log10(safe_d / d0) + mu_s;
     const double fspl_dB    = static_cast<double>(computeFreeSpaceLoss(static_cast<float>(safe_d), freq_MHz));
 
@@ -140,11 +134,12 @@ float JammingPropagation::computeBlockageLoss(const JammerNodeConfig& jammer) co
 // Eq. (9.26) - Incident Jammer Power Computation (Kaplan PDF 1, p. 570-571)
 PropagationResult JammingPropagation::computePropagation(double currentTime_s,
                                                          double L_b, double lambda_b, double h_b,
-                                                         float mobileHeightAGL_m, 
+                                                         float mobileHeightAGL_m,
                                                          const Eigen::Matrix3f& cn_b,
                                                          const JammerNodeConfig& jammer) const {
     PropagationResult res = {};
     res.isJammerActive       = false;
+    res.jammerFreq_MHz       = jammer.freq_MHz;
     res.incidentPower_Jr_dBW = -999.0f;
 
     if (!jammer.isEnabled || currentTime_s < jammer.startTime_s || currentTime_s > jammer.endTime_s) {
@@ -163,17 +158,17 @@ PropagationResult JammingPropagation::computePropagation(double currentTime_s,
     res.r_bj_n       = Eigen::Vector3f(d_N, d_E, d_D);
     res.slantRange_m = std::max(res.r_bj_n.norm(), 1.0f);
 
-    // Eq. (8.41) & (8.43) - LOS Unit Vector and Angles in Local NED (Groves)
+    // Eq. (8.41) & (8.57) - LOS Unit Vector and Elevation/Azimuth in Local NED (Groves p. 341 & 344)
     const Eigen::Vector3f un_bj = res.r_bj_n / res.slantRange_m;
     res.elevAngle_ned_rad = std::asin(std::max(-1.0f, std::min(-un_bj(2), 1.0f)));
     res.azimAngle_ned_rad = std::atan2(un_bj(1), un_bj(0));
 
-    // Eq. (2.12) - NED to Body Frame LOS Transformation (Groves)
+    // Eq. (2.12) & (2.14) - NED to Body Frame LOS Transformation (Groves p. 36)
     const Eigen::Vector3f ub_bj = cn_b.transpose() * un_bj;
     res.elevAngle_body_rad = std::asin(std::max(-1.0f, std::min(-ub_bj(2), 1.0f)));
     res.azimAngle_body_rad = std::atan2(ub_bj(1), ub_bj(0));
 
-    // Section 9.2.3 - Radio Horizon Limit using AGL Heights & 4/3 Effective Earth Radius (Kaplan p. 585)
+    // Eq. (7.45) - Radio Horizon Limit using 4/3 Effective Earth Radius (Groves p. 288) & Section 9.2.3 (Kaplan p. 585)
     const double h_b_agl     = std::max(static_cast<double>(mobileHeightAGL_m), 0.1);
     const double h_j_agl     = std::max(static_cast<double>(jammer.baseHeightAGL_m), 0.1);
     const double R_eff       = (4.0 / 3.0) * R_0;

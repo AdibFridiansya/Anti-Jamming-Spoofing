@@ -12,7 +12,6 @@ add_definitions(
 )
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2 -Wall -Wextra -mstackrealign")
 
-# --- TARGET 1: Program Utama Simulasi INS/EKF ---
 set(SOURCES
     Sim/main.cpp
     Sim/SensorReader.cpp
@@ -25,22 +24,26 @@ add_executable(ins_sim ${SOURCES})
 
 target_include_directories(ins_sim PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Core"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Sim"
+    "${CMAKE_CURRENT_SOURCE_DIR}/core"
+    "${CMAKE_CURRENT_SOURCE_DIR}/sim"
     "${CMAKE_CURRENT_SOURCE_DIR}/Hw"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Attack/Jam"
+    "${CMAKE_CURRENT_SOURCE_DIR}/model"
+    "${CMAKE_CURRENT_SOURCE_DIR}/model/Jam"
 )
 
-# --- TARGET 2: Program Uji Mandiri Jamming Tahap 1 & 2 ---
+# --- TARGET 2: Program Uji Mandiri Jamming Tahap 1, 2 & GNSSConstellation ---
 add_executable(run
-    Attack/Jam/run.cpp
-    Attack/Jam/JammingPropagation.cpp
-    Attack/Jam/JammingCorrelator.cpp
-    Attack/Jam/JammingTrackingLoop.cpp
-    Attack/Jam/JammingEngine.cpp
+    model/Jam/run.cpp
+    model/Jam/JammingPropagation.cpp
+    model/Jam/JammingCorrelator.cpp
+    model/Jam/JammingTrackingLoop.cpp
+    model/Jam/JammingEngine.cpp
+    model/Spoof/GNSSConstellation.cpp
 )
 
 target_include_directories(run PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Attack/Jam"
+    "${CMAKE_CURRENT_SOURCE_DIR}/model"
+    "${CMAKE_CURRENT_SOURCE_DIR}/model/Jam"
+    "${CMAKE_CURRENT_SOURCE_DIR}/model/Spoof"
 )

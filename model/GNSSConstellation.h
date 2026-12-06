@@ -1,9 +1,9 @@
 #ifndef GNSS_CONSTELLATION_H
 #define GNSS_CONSTELLATION_H
 
-#include "JammingPropagation.h"
-#include "JammingCorrelator.h"
-#include "JammingTrackingLoop.h"
+#include "Jam/JammingPropagation.h"
+#include "Jam/JammingCorrelator.h"
+#include "Jam/JammingTrackingLoop.h"
 
 #include <Eigen/Dense>
 #include <string>
@@ -51,9 +51,12 @@ struct ConstellationConfig {
     bool enableGalileo;
     bool enableBeiDou;
 
-    float elevationMask_deg;        // Groves Section 8.1.4, p. 310: 5 deg to 15 deg
+    float elevationMask_deg;        // Groves Section 8.1.4, p. 310: 5 deg to 15 deg (default 10 deg PX4/MP)
     bool enableBodyMasking;         // true = blokir satelit di bawah horison badan drone (elev_body < -5 deg)
     bool solveInterSystemBias;      // true = tambah kolom bias jam per konstelasi (Groves Section 8.4.5, p. 330)
+    bool useWeightedLeastSquares;   // true = gunakan WLS P_ned = (H_G^T * W * H_G)^(-1) sesuai flowchart
+    float nominalUERE_m;            // 1-sigma UERE nominal zenit (ephemeris+iono+tropo, default 2.0 m)
+    int maxTrackedChannels;         // Batas kanal aktif solusi receiver (misal 16 SV seperti u-blox M8/M9/PX4; 0 = tak terbatas)
 };
 
 // Status Lengkap Per-Satelit (Untuk Visualisasi Sine Wave di Antigravity & Diagnostik)
@@ -64,13 +67,14 @@ struct SatelliteChannelStatus {
     GNSSSignalType signalType;
 
     Eigen::Vector3d r_es_e_m;       // Posisi satelit di ECEF (m)
-    Eigen::Vector3f u_as_n;         // Eq. (8.39) & (8.41) - Unit LOS vector di Local NED (arah sine wave!)
+    Eigen::Vector3f u_as_n;         // Eq. (8.39) & (8.41) - Unit LOS vector di Local NED (drone -> satelit)
     Eigen::Vector3f u_as_b;         // Eq. (2.12) - Unit LOS vector di Body Frame wahana
 
     float elev_ned_deg;             // Eq. (8.57) - Sudut elevasi terhadap horison lokal NED (deg)
     float azim_ned_deg;             // Eq. (8.57) - Sudut azimuth terhadap Utara NED (deg)
     float elev_body_deg;            // Sudut elevasi relatif bidang antena drone (efek Antenna Tilt)
     float slantRange_m;             // Jarak geometris drone ke satelit (m)
+    float footprintRadius_km;       // Radius jangkauan pancaran satelit di permukaan Bumi utk elev >= mask (km)
 
     bool isAboveMask;
     bool isVisible;
@@ -78,8 +82,10 @@ struct SatelliteChannelStatus {
 
     float antennaGain_Gsv_dBic;     // Gain antena drone ke arah satelit ini (Kaplan p. 562)
     float eff_CN0_dBHz;             // Effective C/N0 kanal satelit ini
-    float sigma_rho_excess_m;       // Excess range error kanal satelit ini (m)
-    float sigma_rhodot_excess_m_s;  // Excess range-rate error kanal satelit ini (m/s)
+    float sigma_rho_total_m;        // Total 1-sigma range error (nominal elevasi + tracking/jamming, m)
+    float sigma_rho_excess_m;       // Excess range error kanal satelit ini akibat jamming (m)
+    float sigma_rhodot_total_m_s;   // Total 1-sigma range-rate error (m/s)
+    float sigma_rhodot_excess_m_s;  // Excess range-rate error kanal satelit ini akibat jamming (m/s)
     TrackingLockState lockState;
     SatelliteVisualState visualState;
 };
@@ -88,10 +94,11 @@ struct SatelliteChannelStatus {
 struct ConstellationEpochResult {
     int totalTrackedCandidates;
     int visibleCount;               // Jumlah satelit lolos masking & obstacle
+    int obstructedCount;            // Jumlah satelit di atas mask namun terblokir gedung NLOS / body drone
     int lockedCount;                // Jumlah satelit terkunci (satellites_used)
     int activeConstellationCount;   // Jumlah konstelasi aktif pada solusi
 
-    bool hasValid3DFix;             // true jika lockedCount >= minRequired dan geometri tidak singular
+    bool hasValid3DFix;             // true jika lockedCount >= (3 + numClockCols) dan geometri tidak singular
     int px4_fix_type;               // 3 jika 3D fix valid, 0 jika gagal
     bool px4_vel_ned_valid;         // true jika cukup kanal Doppler valid
 
@@ -104,7 +111,10 @@ struct ConstellationEpochResult {
     float tdop;                     // D_T
     float gdop;                     // sqrt(PDOP^2 + TDOP^2)
 
-    // Kovariansi Excess Jamming Terproyeksi Matriks Geometri Eksak (Local NED)
+    // Kovariansi Total WLS (Nominal + Jamming) & Kovariansi Excess Jamming (Local NED)
+    Eigen::Vector3f sigma_pos_total_ned_m;
+    float eph_total_m;
+    float epv_total_m;
     Eigen::Vector3f sigma_pos_excess_ned_m;
     Eigen::Vector3f sigma_vel_excess_ned_m_s;
     float eph_excess_m;
@@ -137,7 +147,9 @@ public:
                                              const std::vector<ActiveJammerInput>& activeJammers,
                                              const ConstellationConfig& constCfg,
                                              float losAccel_m_s2 = 0.0f,
-                                             float losJerk_m_s3  = 0.0f) const;
+                                             float losJerk_m_s3  = 0.0f,
+                                             const Eigen::Vector3f* accel_ned_m_s2 = nullptr,
+                                             const Eigen::Vector3f* jerk_ned_m_s3  = nullptr) const;
 
     // [Jalur B - Evaluasi Penuh] Langsung dari posisi ECEF (hasil SGP4/satellite.js Antigravity + raycast NLOS)
     ConstellationEpochResult evaluateFromECEF(double L_b, double lambda_b, double h_b,
@@ -148,7 +160,9 @@ public:
                                               const std::vector<ActiveJammerInput>& activeJammers,
                                               const ConstellationConfig& constCfg,
                                               float losAccel_m_s2 = 0.0f,
-                                              float losJerk_m_s3  = 0.0f) const;
+                                              float losJerk_m_s3  = 0.0f,
+                                              const Eigen::Vector3f* accel_ned_m_s2 = nullptr,
+                                              const Eigen::Vector3f* jerk_ned_m_s3  = nullptr) const;
 
 private:
     // Konstanta WGS-84 & Gravitasi - Groves Ch. 2 Table 2.1 (p. 56) & Ch. 8 Section 8.5.2 (p. 333)
