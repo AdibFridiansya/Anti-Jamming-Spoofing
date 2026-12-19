@@ -6,7 +6,7 @@ sim/data/output_csv_dataset/
 # Python simulation moved to separate repo (Anti-Jam-Spoof-Studio)
 studio/
 
-# Jupyter notebooks moved to separate repo (Anti-Jam-Spoof-Notebooks)
+# Jupyter notebooks & analysis moved to separate repo (Anti-Jam-Spoof-Notebooks)
 Ilustration/
 
 # Python bytecode & temp artifacts
