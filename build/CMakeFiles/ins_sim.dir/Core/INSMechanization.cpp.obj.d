@@ -1,6 +1,6 @@
-CMakeFiles/ins_sim.dir/Core/INSMechanization.cpp.obj: \
- E:\Tugas\ Akhir\New\ Firmware\Core\INSMechanization.cpp \
- E:\Tugas\ Akhir\New\ Firmware\Core\INSMechanization.h \
+CMakeFiles/ins_sim.dir/core/INSMechanization.cpp.obj: \
+ E:\Tugas\ Akhir\New\ Firmware\core\INSMechanization.cpp \
+ E:\Tugas\ Akhir\New\ Firmware\core\INSMechanization.h \
  E:/Tugas\ Akhir/New\ Firmware/Eigen/Dense \
  E:/Tugas\ Akhir/New\ Firmware/Eigen/Core \
  E:/Tugas\ Akhir/New\ Firmware/Eigen/src/Core/util/DisableStupidWarnings.h \

@@ -23,9 +23,9 @@
 #endif
 
 #include "SensorReader.h"
-#include "../Core/IMUPreProcessing.h"
-#include "../Core/INSMechanization.h"
-#include "../Core/ExtendedKF.h"
+#include "../core/IMUPreProcessing.h"
+#include "../core/INSMechanization.h"
+#include "../core/ExtendedKF.h"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -336,12 +336,17 @@ int main() {
         constexpr bool USE_SEQUENTIAL_UPDATE = false; // true: Eq. (3.73)-(3.75), false: Eq. (3.21) & (3.58)
         constexpr bool USE_DYNAMIC_GNSS_R    = true;  // true: perbarui R_k dari eph, epv, s_variance_m_s
 
-        // Resolusi path dataset (mendukung nama dengan maupun tanpa awalan/akhiran ULog)
-        const std::string dataDir = "E:/Tugas Akhir/New Firmware/Sim/data/";
+        // Resolusi path dataset (mendukung path relatif maupun absolut Windows)
+        const std::string dataDir = "sim/data/";
+        const std::string fallbackDir = "E:/Tugas Akhir/New Firmware/sim/data/";
 
         const std::string pathIMU = resolveFilePath(dataDir, "sensor_combined", {
             dataDir + "sensor_combined.csv",
             dataDir + "sensor_combined_0.csv",
+            "../sim/data/sensor_combined.csv",
+            "../sim/data/sensor_combined_0.csv",
+            fallbackDir + "sensor_combined.csv",
+            fallbackDir + "sensor_combined_0.csv",
             "sensor_combined.csv",
             "Dataset_sensor_combined_0.csv"
         });
@@ -349,6 +354,10 @@ int main() {
         const std::string pathGPS = resolveFilePath(dataDir, "vehicle_gps_position", {
             dataDir + "vehicle_gps_position.csv",
             dataDir + "vehicle_gps_position_0.csv",
+            "../sim/data/vehicle_gps_position.csv",
+            "../sim/data/vehicle_gps_position_0.csv",
+            fallbackDir + "vehicle_gps_position.csv",
+            fallbackDir + "vehicle_gps_position_0.csv",
             "vehicle_gps_position.csv",
             "Dataset_vehicle_gps_position_0.csv"
         });
@@ -356,6 +365,10 @@ int main() {
         const std::string pathAtt = resolveFilePath(dataDir, "vehicle_attitude", {
             dataDir + "vehicle_attitude.csv",
             dataDir + "vehicle_attitude_0.csv",
+            "../sim/data/vehicle_attitude.csv",
+            "../sim/data/vehicle_attitude_0.csv",
+            fallbackDir + "vehicle_attitude.csv",
+            fallbackDir + "vehicle_attitude_0.csv",
             "vehicle_attitude.csv"
         });
 

@@ -141,125 +141,114 @@ run/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/build
 .PHONY : run/fast
 
-Core/ExtendedKF.obj: Core/ExtendedKF.cpp.obj
-.PHONY : Core/ExtendedKF.obj
+#=============================================================================
+# Target rules for targets named test_jam
+
+# Build rule for target.
+test_jam: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 test_jam
+.PHONY : test_jam
+
+# fast build rule for target.
+test_jam/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/build
+.PHONY : test_jam/fast
+
+core/ExtendedKF.obj: core/ExtendedKF.cpp.obj
+.PHONY : core/ExtendedKF.obj
 
 # target to build an object file
-Core/ExtendedKF.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/ExtendedKF.cpp.obj
-.PHONY : Core/ExtendedKF.cpp.obj
+core/ExtendedKF.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/ExtendedKF.cpp.obj
+.PHONY : core/ExtendedKF.cpp.obj
 
-Core/ExtendedKF.i: Core/ExtendedKF.cpp.i
-.PHONY : Core/ExtendedKF.i
+core/ExtendedKF.i: core/ExtendedKF.cpp.i
+.PHONY : core/ExtendedKF.i
 
 # target to preprocess a source file
-Core/ExtendedKF.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/ExtendedKF.cpp.i
-.PHONY : Core/ExtendedKF.cpp.i
+core/ExtendedKF.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/ExtendedKF.cpp.i
+.PHONY : core/ExtendedKF.cpp.i
 
-Core/ExtendedKF.s: Core/ExtendedKF.cpp.s
-.PHONY : Core/ExtendedKF.s
+core/ExtendedKF.s: core/ExtendedKF.cpp.s
+.PHONY : core/ExtendedKF.s
 
 # target to generate assembly for a file
-Core/ExtendedKF.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/ExtendedKF.cpp.s
-.PHONY : Core/ExtendedKF.cpp.s
+core/ExtendedKF.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/ExtendedKF.cpp.s
+.PHONY : core/ExtendedKF.cpp.s
 
-Core/IMUPreProcessing.obj: Core/IMUPreProcessing.cpp.obj
-.PHONY : Core/IMUPreProcessing.obj
+core/IMUPreProcessing.obj: core/IMUPreProcessing.cpp.obj
+.PHONY : core/IMUPreProcessing.obj
 
 # target to build an object file
-Core/IMUPreProcessing.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/IMUPreProcessing.cpp.obj
-.PHONY : Core/IMUPreProcessing.cpp.obj
+core/IMUPreProcessing.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/IMUPreProcessing.cpp.obj
+.PHONY : core/IMUPreProcessing.cpp.obj
 
-Core/IMUPreProcessing.i: Core/IMUPreProcessing.cpp.i
-.PHONY : Core/IMUPreProcessing.i
+core/IMUPreProcessing.i: core/IMUPreProcessing.cpp.i
+.PHONY : core/IMUPreProcessing.i
 
 # target to preprocess a source file
-Core/IMUPreProcessing.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/IMUPreProcessing.cpp.i
-.PHONY : Core/IMUPreProcessing.cpp.i
+core/IMUPreProcessing.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/IMUPreProcessing.cpp.i
+.PHONY : core/IMUPreProcessing.cpp.i
 
-Core/IMUPreProcessing.s: Core/IMUPreProcessing.cpp.s
-.PHONY : Core/IMUPreProcessing.s
+core/IMUPreProcessing.s: core/IMUPreProcessing.cpp.s
+.PHONY : core/IMUPreProcessing.s
 
 # target to generate assembly for a file
-Core/IMUPreProcessing.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/IMUPreProcessing.cpp.s
-.PHONY : Core/IMUPreProcessing.cpp.s
+core/IMUPreProcessing.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/IMUPreProcessing.cpp.s
+.PHONY : core/IMUPreProcessing.cpp.s
 
-Core/INSMechanization.obj: Core/INSMechanization.cpp.obj
-.PHONY : Core/INSMechanization.obj
+core/INSMechanization.obj: core/INSMechanization.cpp.obj
+.PHONY : core/INSMechanization.obj
 
 # target to build an object file
-Core/INSMechanization.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/INSMechanization.cpp.obj
-.PHONY : Core/INSMechanization.cpp.obj
+core/INSMechanization.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/INSMechanization.cpp.obj
+.PHONY : core/INSMechanization.cpp.obj
 
-Core/INSMechanization.i: Core/INSMechanization.cpp.i
-.PHONY : Core/INSMechanization.i
+core/INSMechanization.i: core/INSMechanization.cpp.i
+.PHONY : core/INSMechanization.i
 
 # target to preprocess a source file
-Core/INSMechanization.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/INSMechanization.cpp.i
-.PHONY : Core/INSMechanization.cpp.i
+core/INSMechanization.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/INSMechanization.cpp.i
+.PHONY : core/INSMechanization.cpp.i
 
-Core/INSMechanization.s: Core/INSMechanization.cpp.s
-.PHONY : Core/INSMechanization.s
+core/INSMechanization.s: core/INSMechanization.cpp.s
+.PHONY : core/INSMechanization.s
 
 # target to generate assembly for a file
-Core/INSMechanization.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Core/INSMechanization.cpp.s
-.PHONY : Core/INSMechanization.cpp.s
+core/INSMechanization.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/core/INSMechanization.cpp.s
+.PHONY : core/INSMechanization.cpp.s
 
-Sim/SensorReader.obj: Sim/SensorReader.cpp.obj
-.PHONY : Sim/SensorReader.obj
+model/GNSSConstellation.obj: model/GNSSConstellation.cpp.obj
+.PHONY : model/GNSSConstellation.obj
 
 # target to build an object file
-Sim/SensorReader.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Sim/SensorReader.cpp.obj
-.PHONY : Sim/SensorReader.cpp.obj
+model/GNSSConstellation.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj
+.PHONY : model/GNSSConstellation.cpp.obj
 
-Sim/SensorReader.i: Sim/SensorReader.cpp.i
-.PHONY : Sim/SensorReader.i
-
-# target to preprocess a source file
-Sim/SensorReader.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Sim/SensorReader.cpp.i
-.PHONY : Sim/SensorReader.cpp.i
-
-Sim/SensorReader.s: Sim/SensorReader.cpp.s
-.PHONY : Sim/SensorReader.s
-
-# target to generate assembly for a file
-Sim/SensorReader.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Sim/SensorReader.cpp.s
-.PHONY : Sim/SensorReader.cpp.s
-
-Sim/main.obj: Sim/main.cpp.obj
-.PHONY : Sim/main.obj
-
-# target to build an object file
-Sim/main.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Sim/main.cpp.obj
-.PHONY : Sim/main.cpp.obj
-
-Sim/main.i: Sim/main.cpp.i
-.PHONY : Sim/main.i
+model/GNSSConstellation.i: model/GNSSConstellation.cpp.i
+.PHONY : model/GNSSConstellation.i
 
 # target to preprocess a source file
-Sim/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Sim/main.cpp.i
-.PHONY : Sim/main.cpp.i
+model/GNSSConstellation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/GNSSConstellation.cpp.i
+.PHONY : model/GNSSConstellation.cpp.i
 
-Sim/main.s: Sim/main.cpp.s
-.PHONY : Sim/main.s
+model/GNSSConstellation.s: model/GNSSConstellation.cpp.s
+.PHONY : model/GNSSConstellation.s
 
 # target to generate assembly for a file
-Sim/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/Sim/main.cpp.s
-.PHONY : Sim/main.cpp.s
+model/GNSSConstellation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/GNSSConstellation.cpp.s
+.PHONY : model/GNSSConstellation.cpp.s
 
 model/Jam/JammingCorrelator.obj: model/Jam/JammingCorrelator.cpp.obj
 .PHONY : model/Jam/JammingCorrelator.obj
@@ -267,6 +256,7 @@ model/Jam/JammingCorrelator.obj: model/Jam/JammingCorrelator.cpp.obj
 # target to build an object file
 model/Jam/JammingCorrelator.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingCorrelator.cpp.obj
 .PHONY : model/Jam/JammingCorrelator.cpp.obj
 
 model/Jam/JammingCorrelator.i: model/Jam/JammingCorrelator.cpp.i
@@ -275,6 +265,7 @@ model/Jam/JammingCorrelator.i: model/Jam/JammingCorrelator.cpp.i
 # target to preprocess a source file
 model/Jam/JammingCorrelator.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingCorrelator.cpp.i
 .PHONY : model/Jam/JammingCorrelator.cpp.i
 
 model/Jam/JammingCorrelator.s: model/Jam/JammingCorrelator.cpp.s
@@ -283,6 +274,7 @@ model/Jam/JammingCorrelator.s: model/Jam/JammingCorrelator.cpp.s
 # target to generate assembly for a file
 model/Jam/JammingCorrelator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingCorrelator.cpp.s
 .PHONY : model/Jam/JammingCorrelator.cpp.s
 
 model/Jam/JammingEngine.obj: model/Jam/JammingEngine.cpp.obj
@@ -315,6 +307,7 @@ model/Jam/JammingPropagation.obj: model/Jam/JammingPropagation.cpp.obj
 # target to build an object file
 model/Jam/JammingPropagation.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingPropagation.cpp.obj
 .PHONY : model/Jam/JammingPropagation.cpp.obj
 
 model/Jam/JammingPropagation.i: model/Jam/JammingPropagation.cpp.i
@@ -323,6 +316,7 @@ model/Jam/JammingPropagation.i: model/Jam/JammingPropagation.cpp.i
 # target to preprocess a source file
 model/Jam/JammingPropagation.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingPropagation.cpp.i
 .PHONY : model/Jam/JammingPropagation.cpp.i
 
 model/Jam/JammingPropagation.s: model/Jam/JammingPropagation.cpp.s
@@ -331,6 +325,7 @@ model/Jam/JammingPropagation.s: model/Jam/JammingPropagation.cpp.s
 # target to generate assembly for a file
 model/Jam/JammingPropagation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingPropagation.cpp.s
 .PHONY : model/Jam/JammingPropagation.cpp.s
 
 model/Jam/JammingTrackingLoop.obj: model/Jam/JammingTrackingLoop.cpp.obj
@@ -339,6 +334,7 @@ model/Jam/JammingTrackingLoop.obj: model/Jam/JammingTrackingLoop.cpp.obj
 # target to build an object file
 model/Jam/JammingTrackingLoop.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingTrackingLoop.cpp.obj
 .PHONY : model/Jam/JammingTrackingLoop.cpp.obj
 
 model/Jam/JammingTrackingLoop.i: model/Jam/JammingTrackingLoop.cpp.i
@@ -347,6 +343,7 @@ model/Jam/JammingTrackingLoop.i: model/Jam/JammingTrackingLoop.cpp.i
 # target to preprocess a source file
 model/Jam/JammingTrackingLoop.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingTrackingLoop.cpp.i
 .PHONY : model/Jam/JammingTrackingLoop.cpp.i
 
 model/Jam/JammingTrackingLoop.s: model/Jam/JammingTrackingLoop.cpp.s
@@ -355,7 +352,32 @@ model/Jam/JammingTrackingLoop.s: model/Jam/JammingTrackingLoop.cpp.s
 # target to generate assembly for a file
 model/Jam/JammingTrackingLoop.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/JammingTrackingLoop.cpp.s
 .PHONY : model/Jam/JammingTrackingLoop.cpp.s
+
+model/Jam/TestJam.obj: model/Jam/TestJam.cpp.obj
+.PHONY : model/Jam/TestJam.obj
+
+# target to build an object file
+model/Jam/TestJam.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/TestJam.cpp.obj
+.PHONY : model/Jam/TestJam.cpp.obj
+
+model/Jam/TestJam.i: model/Jam/TestJam.cpp.i
+.PHONY : model/Jam/TestJam.i
+
+# target to preprocess a source file
+model/Jam/TestJam.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/TestJam.cpp.i
+.PHONY : model/Jam/TestJam.cpp.i
+
+model/Jam/TestJam.s: model/Jam/TestJam.cpp.s
+.PHONY : model/Jam/TestJam.s
+
+# target to generate assembly for a file
+model/Jam/TestJam.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/model/Jam/TestJam.cpp.s
+.PHONY : model/Jam/TestJam.cpp.s
 
 model/Jam/run.obj: model/Jam/run.cpp.obj
 .PHONY : model/Jam/run.obj
@@ -381,29 +403,53 @@ model/Jam/run.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Jam/run.cpp.s
 .PHONY : model/Jam/run.cpp.s
 
-model/Spoof/GNSSConstellation.obj: model/Spoof/GNSSConstellation.cpp.obj
-.PHONY : model/Spoof/GNSSConstellation.obj
+sim/SensorReader.obj: sim/SensorReader.cpp.obj
+.PHONY : sim/SensorReader.obj
 
 # target to build an object file
-model/Spoof/GNSSConstellation.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj
-.PHONY : model/Spoof/GNSSConstellation.cpp.obj
+sim/SensorReader.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/sim/SensorReader.cpp.obj
+.PHONY : sim/SensorReader.cpp.obj
 
-model/Spoof/GNSSConstellation.i: model/Spoof/GNSSConstellation.cpp.i
-.PHONY : model/Spoof/GNSSConstellation.i
+sim/SensorReader.i: sim/SensorReader.cpp.i
+.PHONY : sim/SensorReader.i
 
 # target to preprocess a source file
-model/Spoof/GNSSConstellation.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.i
-.PHONY : model/Spoof/GNSSConstellation.cpp.i
+sim/SensorReader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/sim/SensorReader.cpp.i
+.PHONY : sim/SensorReader.cpp.i
 
-model/Spoof/GNSSConstellation.s: model/Spoof/GNSSConstellation.cpp.s
-.PHONY : model/Spoof/GNSSConstellation.s
+sim/SensorReader.s: sim/SensorReader.cpp.s
+.PHONY : sim/SensorReader.s
 
 # target to generate assembly for a file
-model/Spoof/GNSSConstellation.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.s
-.PHONY : model/Spoof/GNSSConstellation.cpp.s
+sim/SensorReader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/sim/SensorReader.cpp.s
+.PHONY : sim/SensorReader.cpp.s
+
+sim/main.obj: sim/main.cpp.obj
+.PHONY : sim/main.obj
+
+# target to build an object file
+sim/main.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/sim/main.cpp.obj
+.PHONY : sim/main.cpp.obj
+
+sim/main.i: sim/main.cpp.i
+.PHONY : sim/main.i
+
+# target to preprocess a source file
+sim/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/sim/main.cpp.i
+.PHONY : sim/main.cpp.i
+
+sim/main.s: sim/main.cpp.s
+.PHONY : sim/main.s
+
+# target to generate assembly for a file
+sim/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\ins_sim.dir\build.make CMakeFiles/ins_sim.dir/sim/main.cpp.s
+.PHONY : sim/main.cpp.s
 
 # Help Target
 help:
@@ -415,21 +461,19 @@ help:
 	@echo ... rebuild_cache
 	@echo ... ins_sim
 	@echo ... run
-	@echo ... Core/ExtendedKF.obj
-	@echo ... Core/ExtendedKF.i
-	@echo ... Core/ExtendedKF.s
-	@echo ... Core/IMUPreProcessing.obj
-	@echo ... Core/IMUPreProcessing.i
-	@echo ... Core/IMUPreProcessing.s
-	@echo ... Core/INSMechanization.obj
-	@echo ... Core/INSMechanization.i
-	@echo ... Core/INSMechanization.s
-	@echo ... Sim/SensorReader.obj
-	@echo ... Sim/SensorReader.i
-	@echo ... Sim/SensorReader.s
-	@echo ... Sim/main.obj
-	@echo ... Sim/main.i
-	@echo ... Sim/main.s
+	@echo ... test_jam
+	@echo ... core/ExtendedKF.obj
+	@echo ... core/ExtendedKF.i
+	@echo ... core/ExtendedKF.s
+	@echo ... core/IMUPreProcessing.obj
+	@echo ... core/IMUPreProcessing.i
+	@echo ... core/IMUPreProcessing.s
+	@echo ... core/INSMechanization.obj
+	@echo ... core/INSMechanization.i
+	@echo ... core/INSMechanization.s
+	@echo ... model/GNSSConstellation.obj
+	@echo ... model/GNSSConstellation.i
+	@echo ... model/GNSSConstellation.s
 	@echo ... model/Jam/JammingCorrelator.obj
 	@echo ... model/Jam/JammingCorrelator.i
 	@echo ... model/Jam/JammingCorrelator.s
@@ -442,12 +486,18 @@ help:
 	@echo ... model/Jam/JammingTrackingLoop.obj
 	@echo ... model/Jam/JammingTrackingLoop.i
 	@echo ... model/Jam/JammingTrackingLoop.s
+	@echo ... model/Jam/TestJam.obj
+	@echo ... model/Jam/TestJam.i
+	@echo ... model/Jam/TestJam.s
 	@echo ... model/Jam/run.obj
 	@echo ... model/Jam/run.i
 	@echo ... model/Jam/run.s
-	@echo ... model/Spoof/GNSSConstellation.obj
-	@echo ... model/Spoof/GNSSConstellation.i
-	@echo ... model/Spoof/GNSSConstellation.s
+	@echo ... sim/SensorReader.obj
+	@echo ... sim/SensorReader.i
+	@echo ... sim/SensorReader.s
+	@echo ... sim/main.obj
+	@echo ... sim/main.i
+	@echo ... sim/main.s
 .PHONY : help
 
 

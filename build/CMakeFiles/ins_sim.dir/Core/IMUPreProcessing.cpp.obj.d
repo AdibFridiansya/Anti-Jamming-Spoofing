@@ -1,7 +1,7 @@
-CMakeFiles/ins_sim.dir/Core/IMUPreProcessing.cpp.obj: \
- E:\Tugas\ Akhir\New\ Firmware\Core\IMUPreProcessing.cpp \
- E:\Tugas\ Akhir\New\ Firmware\Core\IMUPreProcessing.h \
- E:\Tugas\ Akhir\New\ Firmware\Core\Sens.h \
+CMakeFiles/ins_sim.dir/core/IMUPreProcessing.cpp.obj: \
+ E:\Tugas\ Akhir\New\ Firmware\core\IMUPreProcessing.cpp \
+ E:\Tugas\ Akhir\New\ Firmware\core\IMUPreProcessing.h \
+ E:\Tugas\ Akhir\New\ Firmware\core\Sens.h \
  c:\mingw\lib\gcc\mingw32\6.3.0\include\stdint.h \
  c:\mingw\include\stdint.h c:\mingw\include\_mingw.h \
  c:\mingw\include\msvcrtver.h c:\mingw\include\w32api.h \

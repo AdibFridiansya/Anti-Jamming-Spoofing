@@ -13,17 +13,18 @@ add_definitions(
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2 -Wall -Wextra -mstackrealign")
 
 set(SOURCES
-    Sim/main.cpp
-    Sim/SensorReader.cpp
-    Core/INSMechanization.cpp
-    Core/ExtendedKF.cpp
-    Core/IMUPreProcessing.cpp
+    sim/main.cpp
+    sim/SensorReader.cpp
+    core/INSMechanization.cpp
+    core/ExtendedKF.cpp
+    core/IMUPreProcessing.cpp
 )
 
 add_executable(ins_sim ${SOURCES})
 
 target_include_directories(ins_sim PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/eigen"
     "${CMAKE_CURRENT_SOURCE_DIR}/core"
     "${CMAKE_CURRENT_SOURCE_DIR}/sim"
     "${CMAKE_CURRENT_SOURCE_DIR}/Hw"
@@ -38,12 +39,27 @@ add_executable(run
     model/Jam/JammingCorrelator.cpp
     model/Jam/JammingTrackingLoop.cpp
     model/Jam/JammingEngine.cpp
-    model/Spoof/GNSSConstellation.cpp
+    model/GNSSConstellation.cpp
 )
 
 target_include_directories(run PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/eigen"
     "${CMAKE_CURRENT_SOURCE_DIR}/model"
     "${CMAKE_CURRENT_SOURCE_DIR}/model/Jam"
-    "${CMAKE_CURRENT_SOURCE_DIR}/model/Spoof"
+)
+
+# --- TARGET 3: Unit Test Validasi Fisika Jamming (Kaplan & Groves) ---
+add_executable(test_jam
+    model/Jam/TestJam.cpp
+    model/Jam/JammingPropagation.cpp
+    model/Jam/JammingCorrelator.cpp
+    model/Jam/JammingTrackingLoop.cpp
+)
+
+target_include_directories(test_jam PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/eigen"
+    "${CMAKE_CURRENT_SOURCE_DIR}/model"
+    "${CMAKE_CURRENT_SOURCE_DIR}/model/Jam"
 )

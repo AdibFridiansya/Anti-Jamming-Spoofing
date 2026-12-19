@@ -1,5 +1,5 @@
-CMakeFiles/ins_sim.dir/Sim/main.cpp.obj: \
- E:\Tugas\ Akhir\New\ Firmware\Sim\main.cpp \
+CMakeFiles/ins_sim.dir/sim/main.cpp.obj: \
+ E:\Tugas\ Akhir\New\ Firmware\sim\main.cpp \
  c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\iostream \
  c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\mingw32\bits\c++config.h \
  c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\mingw32\bits\os_defines.h \
@@ -169,7 +169,7 @@ CMakeFiles/ins_sim.dir/Sim/main.cpp.obj: \
  c:\mingw\include\objidl.h c:\mingw\include\cguid.h \
  c:\mingw\include\olectlid.h c:\mingw\include\oleauto.h \
  c:\mingw\include\oaidl.h c:\mingw\include\oleidl.h \
- E:\Tugas\ Akhir\New\ Firmware\Sim\SensorReader.h \
+ E:\Tugas\ Akhir\New\ Firmware\sim\SensorReader.h \
  E:/Tugas\ Akhir/New\ Firmware/core/Sens.h \
  e:\tugas\ akhir\new\ firmware\core\imupreprocessing.h \
  E:/Tugas\ Akhir/New\ Firmware/Eigen/Dense \

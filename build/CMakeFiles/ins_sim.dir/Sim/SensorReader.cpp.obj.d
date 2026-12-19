@@ -1,6 +1,6 @@
-CMakeFiles/ins_sim.dir/Sim/SensorReader.cpp.obj: \
- E:\Tugas\ Akhir\New\ Firmware\Sim\SensorReader.cpp \
- E:\Tugas\ Akhir\New\ Firmware\Sim\SensorReader.h \
+CMakeFiles/ins_sim.dir/sim/SensorReader.cpp.obj: \
+ E:\Tugas\ Akhir\New\ Firmware\sim\SensorReader.cpp \
+ E:\Tugas\ Akhir\New\ Firmware\sim\SensorReader.h \
  c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\string \
  c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\mingw32\bits\c++config.h \
  c:\mingw\lib\gcc\mingw32\6.3.0\include\c++\mingw32\bits\os_defines.h \

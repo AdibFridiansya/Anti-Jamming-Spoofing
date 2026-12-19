@@ -226,11 +226,11 @@ void INSMechanization::applyErrorFeedback(const Eigen::Vector3f& delta_p,
                                           const Eigen::Vector3f& delta_psi) {
     double RN_Lb, RE_Lb;
     computeEarth(L_b, RN_Lb, RE_Lb);
-    const double cos_L = std::cos(L_b);
+    const double cos_L = std::max(std::abs(std::cos(L_b)), 1.0e-6);
 
     // 1. Position Error Feedback (Groves Eq. 14.60 & 14.61)
     L_b      -= static_cast<double>(delta_p(0)) / (RN_Lb + h_b);
-    lambda_b -= static_cast<double>(delta_p(1)) / ((RE_Lb + h_b) * std::cos(L_b));
+    lambda_b -= static_cast<double>(delta_p(1)) / ((RE_Lb + h_b) * cos_L);
     h_b      += static_cast<double>(delta_p(2)); 
 
     // 2. Velocity Error Feedback (Groves Eq. 14.62)

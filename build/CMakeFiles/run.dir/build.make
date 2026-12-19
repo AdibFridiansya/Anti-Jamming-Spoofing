@@ -146,20 +146,20 @@ CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.s"
 	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Jam\JammingEngine.cpp" -o CMakeFiles\run.dir\model\Jam\JammingEngine.cpp.s
 
-CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/flags.make
-CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
-CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/Spoof/GNSSConstellation.cpp
-CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj -MF CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.obj.d -o CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\Spoof\GNSSConstellation.cpp"
+CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/flags.make
+CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/includes_CXX.rsp
+CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj: E:/Tugas\ Akhir/New\ Firmware/model/GNSSConstellation.cpp
+CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj: CMakeFiles/run.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj -MF CMakeFiles\run.dir\model\GNSSConstellation.cpp.obj.d -o CMakeFiles\run.dir\model\GNSSConstellation.cpp.obj -c "E:\Tugas Akhir\New Firmware\model\GNSSConstellation.cpp"
 
-CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.i"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\Spoof\GNSSConstellation.cpp" > CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.i
+CMakeFiles/run.dir/model/GNSSConstellation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/run.dir/model/GNSSConstellation.cpp.i"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "E:\Tugas Akhir\New Firmware\model\GNSSConstellation.cpp" > CMakeFiles\run.dir\model\GNSSConstellation.cpp.i
 
-CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.s"
-	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\Spoof\GNSSConstellation.cpp" -o CMakeFiles\run.dir\model\Spoof\GNSSConstellation.cpp.s
+CMakeFiles/run.dir/model/GNSSConstellation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/run.dir/model/GNSSConstellation.cpp.s"
+	C:\MinGW\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "E:\Tugas Akhir\New Firmware\model\GNSSConstellation.cpp" -o CMakeFiles\run.dir\model\GNSSConstellation.cpp.s
 
 # Object files for target run
 run_OBJECTS = \
@@ -168,7 +168,7 @@ run_OBJECTS = \
 "CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj" \
 "CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj" \
 "CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj" \
-"CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj"
+"CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj"
 
 # External object files for target run
 run_EXTERNAL_OBJECTS =
@@ -178,7 +178,7 @@ run.exe: CMakeFiles/run.dir/model/Jam/JammingPropagation.cpp.obj
 run.exe: CMakeFiles/run.dir/model/Jam/JammingCorrelator.cpp.obj
 run.exe: CMakeFiles/run.dir/model/Jam/JammingTrackingLoop.cpp.obj
 run.exe: CMakeFiles/run.dir/model/Jam/JammingEngine.cpp.obj
-run.exe: CMakeFiles/run.dir/model/Spoof/GNSSConstellation.cpp.obj
+run.exe: CMakeFiles/run.dir/model/GNSSConstellation.cpp.obj
 run.exe: CMakeFiles/run.dir/build.make
 run.exe: CMakeFiles/run.dir/linkLibs.rsp
 run.exe: CMakeFiles/run.dir/objects1.rsp

@@ -64,11 +64,13 @@ CMAKE_BINARY_DIR = "E:\Tugas Akhir\New Firmware\build"
 # The main recursive "all" target.
 all: CMakeFiles/ins_sim.dir/all
 all: CMakeFiles/run.dir/all
+all: CMakeFiles/test_jam.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/ins_sim.dir/codegen
 codegen: CMakeFiles/run.dir/codegen
+codegen: CMakeFiles/test_jam.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -78,6 +80,7 @@ preinstall:
 # The main recursive "clean" target.
 clean: CMakeFiles/ins_sim.dir/clean
 clean: CMakeFiles/run.dir/clean
+clean: CMakeFiles/test_jam.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -143,6 +146,38 @@ CMakeFiles/run.dir/codegen:
 CMakeFiles/run.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\run.dir\build.make CMakeFiles/run.dir/clean
 .PHONY : CMakeFiles/run.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_jam.dir
+
+# All Build rule for target.
+CMakeFiles/test_jam.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=14,15,16,17,18 "Built target test_jam"
+.PHONY : CMakeFiles/test_jam.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_jam.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "E:\Tugas Akhir\New Firmware\build\CMakeFiles" 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 CMakeFiles/test_jam.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "E:\Tugas Akhir\New Firmware\build\CMakeFiles" 0
+.PHONY : CMakeFiles/test_jam.dir/rule
+
+# Convenience name for target.
+test_jam: CMakeFiles/test_jam.dir/rule
+.PHONY : test_jam
+
+# codegen rule for target.
+CMakeFiles/test_jam.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="E:\Tugas Akhir\New Firmware\build\CMakeFiles" --progress-num=14,15,16,17,18 "Finished codegen for target test_jam"
+.PHONY : CMakeFiles/test_jam.dir/codegen
+
+# clean rule for target.
+CMakeFiles/test_jam.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\test_jam.dir\build.make CMakeFiles/test_jam.dir/clean
+.PHONY : CMakeFiles/test_jam.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

@@ -198,12 +198,17 @@ int main() {
     std::cout << "[INFO] Simulator Injeksi Jamming RF -> Dataset PX4 (Standalone)\n";
     std::cout << "=================================================================\n";
 
-    // 1. Resolusi path dataset asli PX4 (sama dengan main.cpp Anda)
-    const std::string dataDir = "E:/Tugas Akhir/New Firmware/Sim/data/";
+    // 1. Resolusi path dataset asli PX4 (mendukung path relatif maupun absolut)
+    const std::string dataDir = "sim/data/";
+    const std::string fallbackDir = "E:/Tugas Akhir/New Firmware/sim/data/";
 
     const std::string pathCleanGPS = resolveFilePath(dataDir, "vehicle_gps_position", {
         dataDir + "vehicle_gps_position.csv",
         dataDir + "vehicle_gps_position_0.csv",
+        "../sim/data/vehicle_gps_position.csv",
+        "../sim/data/vehicle_gps_position_0.csv",
+        fallbackDir + "vehicle_gps_position.csv",
+        fallbackDir + "vehicle_gps_position_0.csv",
         "vehicle_gps_position.csv",
         "Dataset_vehicle_gps_position_0.csv"
     });
@@ -211,6 +216,10 @@ int main() {
     const std::string pathAtt = resolveFilePath(dataDir, "vehicle_attitude", {
         dataDir + "vehicle_attitude.csv",
         dataDir + "vehicle_attitude_0.csv",
+        "../sim/data/vehicle_attitude.csv",
+        "../sim/data/vehicle_attitude_0.csv",
+        fallbackDir + "vehicle_attitude.csv",
+        fallbackDir + "vehicle_attitude_0.csv",
         "vehicle_attitude.csv"
     });
 
